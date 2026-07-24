@@ -2,7 +2,13 @@ import { normalizeAnswer } from './answer.js'
 
 export type Direction = 'across' | 'down'
 export type Cell = { row: number; col: number }
-export type Word = { word: string; clue: string }
+export type Word = {
+  word: string
+  clue: string
+  frequency?: number
+  quality?: number
+  tier?: 'core' | 'extended'
+}
 
 type PreparedWord = Word & {
   answer: string
@@ -40,6 +46,8 @@ export type Puzzle = {
 }
 
 const GRID_SIZE = 25
+const DEFAULT_FREQUENCY = 5
+const MAX_ANSWER_LENGTH = 12
 const answerOf = normalizeAnswer
 
 const randomOf = (seed: number) => {
@@ -96,7 +104,7 @@ const prepareWords = (words: ReadonlyArray<Word>) => {
     .filter(
       (candidate) =>
         candidate.answerLength >= 4 &&
-        candidate.answerLength <= 10 &&
+        candidate.answerLength <= MAX_ANSWER_LENGTH &&
         candidate.wordCount <= 3 &&
         candidate.clue.length <= 150,
     )
@@ -121,16 +129,19 @@ const prepareWords = (words: ReadonlyArray<Word>) => {
 }
 
 const candidateRank = (candidate: PreparedWord) =>
-  candidate.clueQuality + candidate.crossingScore * 2
+  (candidate.quality ?? candidate.clueQuality) * 2 +
+  candidate.crossingScore * 3 +
+  (candidate.frequency ?? DEFAULT_FREQUENCY) * 12 +
+  (candidate.tier === 'core' ? 20 : 0)
 
 const candidatePool = (eligible: ReadonlyArray<PreparedWord>, seed: number) => {
   const buckets = [
-    { words: eligible.filter(({ answerLength }) => answerLength <= 5), count: 22 },
+    { words: eligible.filter(({ answerLength }) => answerLength <= 5), count: 20 },
     {
-      words: eligible.filter(({ answerLength }) => answerLength >= 6 && answerLength <= 7),
-      count: 34,
+      words: eligible.filter(({ answerLength }) => answerLength >= 6 && answerLength <= 8),
+      count: 40,
     },
-    { words: eligible.filter(({ answerLength }) => answerLength >= 8), count: 24 },
+    { words: eligible.filter(({ answerLength }) => answerLength >= 9), count: 20 },
   ]
 
   return buckets.flatMap(({ words, count }, bucketIndex) => {
@@ -331,6 +342,30 @@ export function createPuzzle(words: ReadonlyArray<Word>, target = 9): Puzzle {
   }
 }
 
+const averageBy = <Item>(items: ReadonlyArray<Item>, valueOf: (item: Item) => number) =>
+  items.reduce((total, item) => total + valueOf(item), 0) / items.length
+
+const puzzleRank = (puzzle: Puzzle) => {
+  const density = puzzle.cellCount / (puzzle.width * puzzle.height)
+  const clueQuality = averageBy(
+    puzzle.entries,
+    (entry) => entry.quality ?? clueQualityOf(entry.clue),
+  )
+  const frequency = averageBy(puzzle.entries, (entry) => entry.frequency ?? DEFAULT_FREQUENCY)
+  const answerLengths = puzzle.entries.map(({ answer }) => answer.length)
+  const lengthSpread = Math.max(...answerLengths) - Math.min(...answerLengths)
+
+  return (
+    puzzle.entries.length * 10_000 -
+    puzzle.width * puzzle.height * 10 -
+    Math.abs(puzzle.width - puzzle.height) * 20 +
+    density * 100 +
+    clueQuality * 5 +
+    frequency * 20 -
+    lengthSpread * 5
+  )
+}
+
 export function generatePuzzle(words: ReadonlyArray<Word>, target = 8, seed = 0): Puzzle {
   const eligible = prepareWords(words)
 
@@ -339,19 +374,7 @@ export function generatePuzzle(words: ReadonlyArray<Word>, target = 8, seed = 0)
   for (let attempt = 0; attempt < 256; attempt += 1) {
     const candidates = candidatePool(eligible, seed + attempt)
     const puzzle = createPuzzle(candidates, target)
-    const density = puzzle.cellCount / (puzzle.width * puzzle.height)
-    const clueQuality =
-      puzzle.entries.reduce((total, entry) => total + clueQualityOf(entry.clue), 0) /
-      puzzle.entries.length
-    const answerLengths = puzzle.entries.map(({ answer }) => answer.length)
-    const lengthSpread = Math.max(...answerLengths) - Math.min(...answerLengths)
-    const score =
-      puzzle.entries.length * 10_000 -
-      puzzle.width * puzzle.height * 10 -
-      Math.abs(puzzle.width - puzzle.height) * 20 +
-      density * 100 +
-      clueQuality * 5 -
-      lengthSpread * 5
+    const score = puzzleRank(puzzle)
     if (score > bestScore) {
       best = puzzle
       bestScore = score

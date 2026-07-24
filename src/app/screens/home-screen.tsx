@@ -8,7 +8,7 @@ export function HomeScreen() {
     <section className="py-10">
       <div className="mb-8">
         <p className="text-sm font-medium text-muted-foreground">Pick something to play</p>
-        <h1 className="mt-1 text-4xl font-black tracking-[-0.05em]">Small games, big breaks.</h1>
+        <h1 className="mt-1 text-4xl font-black tracking-tighter">Small games, big breaks.</h1>
       </div>
 
       <div className="grid gap-3">

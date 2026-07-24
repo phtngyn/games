@@ -4,3 +4,6 @@ dist/
 coverage/
 .DS_Store
 *.local
+raw-wiktextract-data.jsonl
+python/output/
+__pycache__

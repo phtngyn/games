@@ -24,9 +24,9 @@ function SoundToggle() {
       aria-label={sound.enabled ? 'Mute sounds' : 'Enable sounds'}
     >
       {sound.enabled ? (
-        <Volume2 className="size-[1.125rem]" />
+        <Volume2 className="size-4.5" />
       ) : (
-        <VolumeX className="size-[1.125rem]" />
+        <VolumeX className="size-4.5" />
       )}
     </button>
   )
@@ -50,7 +50,7 @@ export function AppShell() {
               className="flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
               aria-label={isHome ? 'Games home' : 'Back to all games'}
             >
-              {!isHome && <ArrowLeft className="size-[1.125rem] text-muted-foreground" />}
+              {!isHome && <ArrowLeft className="size-4.5 text-muted-foreground" />}
               <span>{isHome ? 'Games' : 'All games'}</span>
             </Link>
           )}

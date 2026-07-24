@@ -1,15 +1,15 @@
 /* eslint-disable react-perf/jsx-no-new-function-as-prop, react-perf/jsx-no-new-object-as-prop */
 import {
   ArrowLeft,
+  BarChart3,
   ChevronLeft,
   ChevronRight,
   Delete,
   Lightbulb,
   LockKeyhole,
   RefreshCw,
-  Trophy,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 
 import { useShellBar } from '@/app/shell/shell-bar-context'
 import { answersMatch, normalizeAnswer } from '@/games/crossword/domain/answer'
@@ -19,7 +19,13 @@ import { isLevelId, LEVELS, levelById, type LevelId } from '@/games/crossword/do
 import { areAllCellsLocked } from '@/games/crossword/domain/progress'
 import { getPuzzle } from '@/games/crossword/domain/puzzles'
 import { useSound } from '@/platform/audio/sound-context'
-import { VirtualKeyboard, type VirtualKeyboardAction } from '@/ui/game'
+import {
+  GameResult,
+  useGameNavigationGuard,
+  VirtualKeyboard,
+  type GameResultData,
+  type VirtualKeyboardAction,
+} from '@/ui/game'
 
 const cellKey = (row: number, col: number) => `${row}:${col}`
 const deleteAction: VirtualKeyboardAction = {
@@ -92,9 +98,15 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
   const [direction, setDirection] = useState<Direction>('across')
   const [checked, setChecked] = useState(false)
   const [hintCount, setHintCount] = useState(0)
+  const [revealedCount, setRevealedCount] = useState(0)
+  const [checkCount, setCheckCount] = useState(0)
+  const [durationMs, setDurationMs] = useState<number | null>(null)
+  const [resultsOpen, setResultsOpen] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
+  const startedAt = useRef(performance.now())
   const setShellBar = useShellBar()
   const sound = useSound()
+  useGameNavigationGuard(Boolean(puzzle) && durationMs === null)
   const notify = useCallback((message: string, success: boolean) => {
     setNotice((current) => ({ id: (current?.id ?? 0) + 1, message, success }))
   }, [])
@@ -106,6 +118,10 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     setDirection('across')
     setChecked(false)
     setHintCount(0)
+    setRevealedCount(0)
+    setCheckCount(0)
+    setDurationMs(null)
+    setResultsOpen(false)
     setNotice(null)
   }, [])
   const newPuzzle = useCallback(() => {
@@ -115,7 +131,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     sound.play('release')
   }, [resetState, sound])
   const requestHint = useCallback(() => {
-    if (!puzzle) return
+    if (!puzzle || durationMs !== null) return
     const cells = puzzle.grid.flatMap((row, rowIndex) =>
       row.flatMap((cell, colIndex) =>
         cell ? [{ key: cellKey(rowIndex, colIndex), solution: cell.solution }] : [],
@@ -133,6 +149,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     if (reveal) {
       nextLocked.add(reveal.key)
       setAnswers((current) => ({ ...current, [reveal.key]: normalizeAnswer(reveal.solution) }))
+      setRevealedCount((count) => count + 1)
     }
     const newlyLocked = correct.filter((key) => !lockedCells.has(key)).length
     setHintCount((count) => count + 1)
@@ -146,13 +163,14 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       Boolean(reveal || newlyLocked),
     )
     sound.play(reveal || newlyLocked ? 'success' : 'error')
-  }, [answers, hintCount, lockedCells, notify, puzzle, sound])
+  }, [answers, durationMs, hintCount, lockedCells, notify, puzzle, sound])
 
   useEffect(() => {
     const controller = new AbortController()
     setLoadError(false)
     void getPuzzle(seed, levelId, controller.signal)
       .then((next) => {
+        startedAt.current = performance.now()
         setPuzzle(next)
         resetState(next)
       })
@@ -177,6 +195,16 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       ),
       trailing: (
         <>
+          {durationMs !== null ? (
+            <button
+              type="button"
+              onClick={() => setResultsOpen(true)}
+              className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+              aria-label="Show results"
+            >
+              <BarChart3 className="size-[1.125rem]" />
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={requestHint}
@@ -200,7 +228,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       ),
     })
     return () => setShellBar(null)
-  }, [newPuzzle, onBack, puzzle, requestHint, setShellBar])
+  }, [durationMs, newPuzzle, onBack, puzzle, requestHint, setShellBar])
 
   const activeEntry = useMemo(() => {
     if (!puzzle) return undefined
@@ -224,8 +252,12 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     }
   }, [notice])
   useEffect(() => {
-    if (solved) sound.play('success')
-  }, [solved, sound])
+    if (solved && durationMs === null) {
+      setDurationMs(performance.now() - startedAt.current)
+      setResultsOpen(true)
+      sound.play('success')
+    }
+  }, [durationMs, solved, sound])
 
   const move = useCallback(
     (offset: number) => {
@@ -249,7 +281,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
   )
   const enterLetter = useCallback(
     (letter: string) => {
-      if (!activeEntry || !selected) return
+      if (!activeEntry || !selected || durationMs !== null) return
       const next = enterAtSelection({
         answers,
         cells: activeEntry.cells,
@@ -263,10 +295,10 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       setNotice(null)
       sound.play('tick')
     },
-    [activeEntry, answers, lockedCells, selected, sound],
+    [activeEntry, answers, durationMs, lockedCells, selected, sound],
   )
   const erase = useCallback(() => {
-    if (!activeEntry || !selected) return
+    if (!activeEntry || !selected || durationMs !== null) return
     const next = eraseAtSelection({
       answers,
       cells: activeEntry.cells,
@@ -278,12 +310,14 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     setChecked(false)
     setNotice(null)
     sound.play('tick')
-  }, [activeEntry, answers, lockedCells, selected, sound])
+  }, [activeEntry, answers, durationMs, lockedCells, selected, sound])
   const check = useCallback(() => {
+    if (durationMs !== null) return
+    setCheckCount((count) => count + 1)
     setChecked(true)
     notify(solved ? 'Puzzle complete!' : 'Some letters are still incorrect.', solved)
     sound.play(solved ? 'success' : 'error')
-  }, [notify, solved, sound])
+  }, [durationMs, notify, solved, sound])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -358,6 +392,21 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     aspectRatio: `${puzzle.width} / ${puzzle.height}`,
     gridTemplateColumns: `repeat(${puzzle.width}, minmax(0, 1fr))`,
   }
+  const result: GameResultData | null =
+    durationMs === null
+      ? null
+      : {
+          outcome: 'completed',
+          title: 'Puzzle complete!',
+          summary: levelById(levelId).label,
+          durationMs,
+          stats: [
+            { label: 'Words', value: puzzle.entries.length },
+            { label: 'Hints', value: hintCount },
+            { label: 'Letters revealed', value: revealedCount },
+            { label: 'Checks', value: checkCount },
+          ],
+        }
 
   return (
     <section className="relative flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col gap-2 pb-2">
@@ -463,30 +512,16 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
         trailingAction={deleteAction}
       />
 
-      {solved ? (
-        <div className="absolute inset-0 z-20 grid place-items-center bg-background/80 p-6 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl border bg-card p-6 text-center shadow-xl">
-            <Trophy className="mx-auto size-10 text-amber-500" />
-            <h2 className="mt-3 text-2xl font-bold">Puzzle complete!</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {puzzle.entries.length} Vietnamese words · {levelById(levelId).label}
-            </p>
-            <button
-              type="button"
-              onClick={newPuzzle}
-              className="mt-6 w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground"
-            >
-              New puzzle
-            </button>
-            <button
-              type="button"
-              onClick={onBack}
-              className="mt-2 w-full rounded-lg border px-4 py-3 font-semibold"
-            >
-              Back to levels
-            </button>
-          </div>
-        </div>
+      {result ? (
+        <GameResult
+          open={resultsOpen}
+          result={result}
+          onClose={() => setResultsOpen(false)}
+          onPlayAgain={newPuzzle}
+          onLeave={onBack}
+          playAgainLabel="New puzzle"
+          leaveLabel="Back to levels"
+        />
       ) : null}
     </section>
   )

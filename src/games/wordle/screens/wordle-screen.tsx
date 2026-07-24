@@ -1,5 +1,5 @@
-import { ArrowLeft, Delete, Lightbulb, RefreshCw } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react'
+import { ArrowLeft, BarChart3, Delete, Lightbulb, RefreshCw } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 
 import { useShellBar } from '@/app/shell/shell-bar-context'
 import { soundForKey, soundForOutcome, wordleRowAnimation } from '@/games/wordle/domain/feedback'
@@ -13,7 +13,14 @@ import {
 } from '@/games/wordle/domain/wordle'
 import { acceptedGuessesFor, entriesFor } from '@/games/wordle/domain/words'
 import { useSound } from '@/platform/audio/sound-context'
-import { VirtualKeyboard, type VirtualKeyboardAction, type VirtualKeyTone } from '@/ui/game'
+import {
+  GameResult,
+  useGameNavigationGuard,
+  VirtualKeyboard,
+  type GameResultData,
+  type VirtualKeyboardAction,
+  type VirtualKeyTone,
+} from '@/ui/game'
 
 type GameState = 'lost' | 'playing' | 'won'
 const boardColumns: Record<WordLength, string> = {
@@ -152,10 +159,15 @@ function WordleGame({ onBack, wordLength }: { onBack: () => void; wordLength: Wo
   const [message, setMessage] = useState('')
   const [invalidAttempt, setInvalidAttempt] = useState(0)
   const [hintState, setHintState] = useState<'confirming' | 'idle' | 'revealed'>('idle')
+  const [durationMs, setDurationMs] = useState<number | null>(null)
+  const [resultsOpen, setResultsOpen] = useState(false)
+  const startedAt = useRef(performance.now())
   const setShellBar = useShellBar()
   const sound = useSound()
+  useGameNavigationGuard(gameState === 'playing')
 
   const newGame = useCallback(() => {
+    startedAt.current = performance.now()
     setAnswerIndex((current) => randomIndex(entries.length, current))
     setGuesses([])
     setCurrentGuess('')
@@ -163,11 +175,15 @@ function WordleGame({ onBack, wordLength }: { onBack: () => void; wordLength: Wo
     setMessage('')
     setInvalidAttempt(0)
     setHintState('idle')
+    setDurationMs(null)
+    setResultsOpen(false)
   }, [entries.length])
   const requestHint = useCallback(
     () => setHintState((state) => (state === 'idle' ? 'confirming' : 'revealed')),
     [],
   )
+  const openResults = useCallback(() => setResultsOpen(true), [])
+  const closeResults = useCallback(() => setResultsOpen(false), [])
 
   const handleKey = useCallback(
     (key: string) => {
@@ -198,6 +214,8 @@ function WordleGame({ onBack, wordLength }: { onBack: () => void; wordLength: Wo
         if (won || nextGuesses.length === MAX_GUESSES) {
           const nextState: GameState = won ? 'won' : 'lost'
           setGameState(nextState)
+          setDurationMs(performance.now() - startedAt.current)
+          setResultsOpen(true)
           setMessage(won ? (nextGuesses.length <= 2 ? 'Brilliant!' : 'Splendid!') : answer)
           sound.play(soundForOutcome(nextState))
         }
@@ -251,24 +269,54 @@ function WordleGame({ onBack, wordLength }: { onBack: () => void; wordLength: Wo
         </button>
       ),
       trailing: (
-        <button
-          type="button"
-          onClick={newGame}
-          data-cuelume-toggle="page"
-          className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted"
-          aria-label="New game"
-        >
-          <RefreshCw className="size-4" />
-        </button>
+        <>
+          {durationMs !== null ? (
+            <button
+              type="button"
+              onClick={openResults}
+              className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+              aria-label="Show results"
+            >
+              <BarChart3 className="size-[1.125rem]" />
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={newGame}
+            data-cuelume-toggle="page"
+            className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+            aria-label="New game"
+          >
+            <RefreshCw className="size-4" />
+          </button>
+        </>
       ),
     }),
-    [newGame, onBack],
+    [durationMs, newGame, onBack, openResults],
   )
 
   useEffect(() => {
     setShellBar(shellBar)
     return () => setShellBar(null)
   }, [setShellBar, shellBar])
+
+  const result = useMemo<GameResultData | null>(
+    () =>
+      durationMs === null
+        ? null
+        : {
+            outcome: gameState === 'won' ? 'won' : 'lost',
+            title: gameState === 'won' ? 'Word found!' : 'Better luck next time',
+            summary: gameState === 'won' ? answer : `The word was ${answer}`,
+            durationMs,
+            stats: [
+              { label: 'Guesses', value: `${guesses.length} / ${MAX_GUESSES}` },
+              { label: 'Word length', value: wordLength },
+              { label: 'Hint used', value: hintState === 'revealed' ? 'Yes' : 'No' },
+            ],
+          },
+    [answer, durationMs, gameState, guesses.length, hintState, wordLength],
+  )
 
   return (
     <section className="relative flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col overflow-hidden">
@@ -308,6 +356,17 @@ function WordleGame({ onBack, wordLength }: { onBack: () => void; wordLength: Wo
           trailingAction={deleteAction}
         />
       </div>
+      {result ? (
+        <GameResult
+          open={resultsOpen}
+          result={result}
+          onClose={closeResults}
+          onPlayAgain={newGame}
+          onLeave={onBack}
+          playAgainLabel="New word"
+          leaveLabel="Back to word lengths"
+        />
+      ) : null}
     </section>
   )
 }
