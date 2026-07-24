@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } fr
 
 import { useShellBar } from '@/app/shell/shell-bar-context'
 import { answersMatch, normalizeAnswer } from '@/games/crossword/domain/answer'
+import { nextClueIndex } from '@/games/crossword/domain/clue-navigation'
 import type { Cell, Direction, Puzzle } from '@/games/crossword/domain/crossword'
 import { enterAtSelection, eraseAtSelection } from '@/games/crossword/domain/input'
 import { isLevelId, LEVELS, levelById, type LevelId } from '@/games/crossword/domain/levels'
@@ -96,6 +97,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
   const [lockedCells, setLockedCells] = useState<Set<string>>(() => new Set())
   const [selected, setSelected] = useState<Cell | null>(null)
   const [direction, setDirection] = useState<Direction>('across')
+  const [activeEntryIndex, setActiveEntryIndex] = useState(0)
   const [checked, setChecked] = useState(false)
   const [hintCount, setHintCount] = useState(0)
   const [revealedCount, setRevealedCount] = useState(0)
@@ -115,7 +117,8 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     setAnswers({})
     setLockedCells(new Set())
     setSelected(nextPuzzle?.firstCell ?? null)
-    setDirection('across')
+    setDirection(nextPuzzle?.entries[0]?.direction ?? 'across')
+    setActiveEntryIndex(0)
     setChecked(false)
     setHintCount(0)
     setRevealedCount(0)
@@ -232,12 +235,8 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
 
   const activeEntry = useMemo(() => {
     if (!puzzle) return undefined
-    if (!selected) return puzzle.entries[0]
-    const matches = puzzle.entries.filter((entry) =>
-      entry.cells.some((cell) => cell.row === selected.row && cell.col === selected.col),
-    )
-    return matches.find((entry) => entry.direction === direction) ?? matches[0] ?? puzzle.entries[0]
-  }, [direction, puzzle, selected])
+    return puzzle.entries[activeEntryIndex] ?? puzzle.entries[0]
+  }, [activeEntryIndex, puzzle])
   const solved = Boolean(
     puzzle?.entries.every((entry) =>
       entry.cells.every((cell, index) =>
@@ -260,24 +259,31 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
   }, [durationMs, solved, sound])
 
   const move = useCallback(
-    (offset: number) => {
-      if (!activeEntry || !selected) return
-      const index = activeEntry.cells.findIndex(
+    (offset: number, requestedDirection: Direction) => {
+      if (!puzzle || !selected) return
+      const entry =
+        puzzle.entries.find(
+          (candidate) =>
+            candidate.direction === requestedDirection &&
+            candidate.cells.some(
+              (cell) => cell.row === selected.row && cell.col === selected.col,
+            ),
+        ) ?? activeEntry
+      if (!entry) return
+      setDirection(entry.direction)
+      setActiveEntryIndex(puzzle.entries.indexOf(entry))
+      const index = entry.cells.findIndex(
         (cell) => cell.row === selected.row && cell.col === selected.col,
       )
-      for (
-        let next = index + offset;
-        next >= 0 && next < activeEntry.cells.length;
-        next += offset
-      ) {
-        const cell = activeEntry.cells[next]
+      for (let next = index + offset; next >= 0 && next < entry.cells.length; next += offset) {
+        const cell = entry.cells[next]
         if (cell && !lockedCells.has(cellKey(cell.row, cell.col))) {
           setSelected(cell)
           break
         }
       }
     },
-    [activeEntry, lockedCells, selected],
+    [activeEntry, lockedCells, puzzle, selected],
   )
   const enterLetter = useCallback(
     (letter: string) => {
@@ -325,17 +331,13 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
         event.preventDefault()
         erase()
       } else if (event.key === 'ArrowLeft') {
-        setDirection('across')
-        move(-1)
+        move(-1, 'across')
       } else if (event.key === 'ArrowRight') {
-        setDirection('across')
-        move(1)
+        move(1, 'across')
       } else if (event.key === 'ArrowUp') {
-        setDirection('down')
-        move(-1)
+        move(-1, 'down')
       } else if (event.key === 'ArrowDown') {
-        setDirection('down')
-        move(1)
+        move(1, 'down')
       } else if (/^\p{L}$/u.test(event.key)) enterLetter(event.key)
     }
     window.addEventListener('keydown', onKeyDown)
@@ -365,26 +367,29 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       </div>
     )
 
-  const currentIndex = puzzle.entries.indexOf(activeEntry)
   const selectEntry = (index: number) => {
     const entry = puzzle.entries[index]
     if (!entry) return
+    setActiveEntryIndex(index)
     setDirection(entry.direction)
     setSelected(entry.cells[0] ?? null)
   }
   const selectCell = (cell: Cell) => {
+    let entry: (typeof puzzle.entries)[number] | undefined
     if (selected?.row === cell.row && selected.col === cell.col) {
-      const alternate = puzzle.entries.find(
-        (entry) =>
-          entry.direction !== direction &&
-          entry.cells.some((item) => item.row === cell.row && item.col === cell.col),
+      entry = puzzle.entries.find(
+        (candidate) =>
+          candidate.direction !== direction &&
+          candidate.cells.some((item) => item.row === cell.row && item.col === cell.col),
       )
-      if (alternate) setDirection(alternate.direction)
     } else {
-      const entry = puzzle.entries.find((item) =>
+      entry = puzzle.entries.find((item) =>
         item.cells.some((candidate) => candidate.row === cell.row && candidate.col === cell.col),
       )
-      if (entry) setDirection(entry.direction)
+    }
+    if (entry) {
+      setActiveEntryIndex(puzzle.entries.indexOf(entry))
+      setDirection(entry.direction)
     }
     setSelected(cell)
   }
@@ -471,12 +476,12 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       <output className="min-h-5 text-center text-xs font-medium" aria-live="polite">
         {notice?.message ?? ''}
       </output>
-      <div className="grid min-h-20 grid-cols-[2.75rem_1fr_2.75rem] items-center rounded-xl bg-muted">
+      <div className="grid min-h-20 grid-cols-[2.75rem_1fr_2.75rem] items-center rounded-xl bg-muted py-3">
         <button
           type="button"
           className="grid size-11 place-items-center"
           onClick={() =>
-            selectEntry((currentIndex - 1 + puzzle.entries.length) % puzzle.entries.length)
+            selectEntry(nextClueIndex(activeEntryIndex, -1, puzzle.entries.length))
           }
           aria-label="Previous clue"
         >
@@ -486,7 +491,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
           <p className="text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
             {activeEntry.number} {activeEntry.direction} · {activeEntry.displayLength}
           </p>
-          <p className="line-clamp-2 text-sm leading-5">{activeEntry.clue}</p>
+          <p className="text-sm leading-5">{activeEntry.clue}</p>
           {areAllCellsLocked(activeEntry.cells, lockedCells) ? (
             <p className="truncate text-sm font-bold text-emerald-700 dark:text-emerald-300">
               {activeEntry.word}
@@ -496,7 +501,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
         <button
           type="button"
           className="grid size-11 place-items-center"
-          onClick={() => selectEntry((currentIndex + 1) % puzzle.entries.length)}
+          onClick={() => selectEntry(nextClueIndex(activeEntryIndex, 1, puzzle.entries.length))}
           aria-label="Next clue"
         >
           <ChevronRight />

@@ -246,6 +246,12 @@ export function createPuzzle(words: ReadonlyArray<Word>, target = 9): Puzzle {
               direction === 'across'
                 ? placed.col - own
                 : placed.col + (placed.direction === 'across' ? other : 0)
+            const lineIsOccupied = placements.some(
+              (item) =>
+                item.direction === direction &&
+                (direction === 'across' ? item.row === row : item.col === col),
+            )
+            if (lineIsOccupied) continue
             if (!canPlace(grid, candidate.answer, row, col, direction)) continue
             const dr = direction === 'down' ? 1 : 0
             const dc = direction === 'across' ? 1 : 0

@@ -64,6 +64,14 @@ describe('dictionary', () => {
         const puzzle = generatePuzzle(dictionary, level.answerCount, seed)
 
         expect(puzzle.entries).toHaveLength(level.answerCount)
+        const acrossRows = puzzle.entries
+          .filter(({ direction }) => direction === 'across')
+          .map(({ row }) => row)
+        const downColumns = puzzle.entries
+          .filter(({ direction }) => direction === 'down')
+          .map(({ col }) => col)
+        expect(new Set(acrossRows).size, `${level.id}: across rows`).toBe(acrossRows.length)
+        expect(new Set(downColumns).size, `${level.id}: down columns`).toBe(downColumns.length)
         expect(puzzle.entries.every(({ answer }) => /^[A-Z]+$/.test(answer))).toBe(true)
         expect(puzzle.grid.flat().every((cell) => !cell || /^[A-Z]$/.test(cell.solution))).toBe(
           true,
