@@ -1,85 +1,4 @@
-export const COCKTAILS = [
-  {
-    name: 'Berry Soda',
-    emoji: '🥤',
-    color: '#c83e4d',
-    accent: '#7e1730',
-    shape: 'tumbler',
-    garnish: 'straw',
-  },
-  {
-    name: 'Lemon Pop',
-    emoji: '🍋',
-    color: '#f6cb35',
-    accent: '#e68b1b',
-    shape: 'jar',
-    garnish: 'lemon',
-  },
-  {
-    name: 'Lime Cooler',
-    emoji: '🍹',
-    color: '#5bd74f',
-    accent: '#159d52',
-    shape: 'rocks',
-    garnish: 'mint',
-  },
-  {
-    name: 'Pink Float',
-    emoji: '🍧',
-    color: '#f35aa6',
-    accent: '#b42c83',
-    shape: 'coupe',
-    garnish: 'lemon',
-  },
-  {
-    name: 'Tropical Cup',
-    emoji: '🍊',
-    color: '#ff9b31',
-    accent: '#dc4d29',
-    shape: 'goblet',
-    garnish: 'orange',
-  },
-  {
-    name: 'Mint Mojito',
-    emoji: '🍸',
-    color: '#55d9a2',
-    accent: '#198f76',
-    shape: 'highball',
-    garnish: 'mint',
-  },
-  {
-    name: 'Dragon Fizz',
-    emoji: '🧋',
-    color: '#b648df',
-    accent: '#6c2ec5',
-    shape: 'flute',
-    garnish: 'straw',
-  },
-  {
-    name: 'Ocean Royale',
-    emoji: '🫐',
-    color: '#4969e8',
-    accent: '#2934a7',
-    shape: 'goblet',
-    garnish: 'berry',
-  },
-  {
-    name: 'Sunset Bowl',
-    emoji: '🍷',
-    color: '#ef477f',
-    accent: '#9e205d',
-    shape: 'coupe',
-    garnish: 'berry',
-  },
-  {
-    name: 'Golden Pitcher',
-    emoji: '🍾',
-    color: '#f1a32f',
-    accent: '#ca6326',
-    shape: 'pitcher',
-    garnish: 'orange',
-  },
-] as const
+export const TIER_COUNT = 10
 
 export type Cocktail = {
   id: number
@@ -144,7 +63,7 @@ const SLEEP_SPEED = 7.5
 const END_GLIDE_START = 585
 
 export function radiusFor(tier: number) {
-  return BASE_RADIUS * RADIUS_GROWTH ** Math.min(tier, COCKTAILS.length - 1)
+  return BASE_RADIUS * RADIUS_GROWTH ** Math.min(tier, TIER_COUNT - 1)
 }
 
 export function randomStartingTier(random: Random) {
@@ -234,7 +153,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
         if (first.tier === second.tier) {
           removed.add(first.id)
           removed.add(second.id)
-          const tier = Math.min(first.tier + 1, COCKTAILS.length - 1)
+          const tier = Math.min(first.tier + 1, TIER_COUNT - 1)
           const firstMass = mass(first)
           const secondMass = mass(second)
           const totalMass = firstMass + secondMass

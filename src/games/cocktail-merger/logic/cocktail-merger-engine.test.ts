@@ -10,7 +10,7 @@ import {
   step,
   type Cocktail,
   type CocktailMerger,
-} from './cocktail-merger'
+} from './cocktail-merger-engine'
 
 function cocktail(overrides: Partial<Cocktail> & Pick<Cocktail, 'id'>): Cocktail {
   const tier = overrides.tier ?? 0

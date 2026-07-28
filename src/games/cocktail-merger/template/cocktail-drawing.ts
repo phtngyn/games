@@ -1,6 +1,6 @@
-import { COCKTAILS } from '@/games/cocktail-merger/domain/cocktail-merger'
+import { COCKTAIL_THEME } from '@/games/cocktail-merger/template/cocktail-theme'
 
-type Drink = (typeof COCKTAILS)[number]
+type Drink = (typeof COCKTAIL_THEME)[number]
 
 export function drawCocktail(
   context: CanvasRenderingContext2D,
@@ -9,7 +9,7 @@ export function drawCocktail(
   radius: number,
   tier: number,
 ) {
-  const drink = COCKTAILS[tier]
+  const drink = COCKTAIL_THEME[tier]
   const scale = (radius / 33) * 0.88
   context.save()
   context.translate(x, y)

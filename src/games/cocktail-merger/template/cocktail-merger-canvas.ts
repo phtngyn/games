@@ -1,10 +1,6 @@
-import {
-  COCKTAILS,
-  LANE,
-  radiusFor,
-  type CocktailMerger,
-} from '@/games/cocktail-merger/domain/cocktail-merger'
-import { drawCocktail } from '@/games/cocktail-merger/view/cocktail-drawing'
+import { LANE, radiusFor, type CocktailMerger } from '@/games/cocktail-merger/logic'
+import { drawCocktail } from '@/games/cocktail-merger/template/cocktail-drawing'
+import { COCKTAIL_THEME } from '@/games/cocktail-merger/template/cocktail-theme'
 
 type Viewport = {
   width: number
@@ -305,7 +301,8 @@ function updateEffects(context: CanvasRenderingContext2D, game: CocktailMerger) 
   for (const event of game.mergeEvents) {
     if (event.id <= effects.seenEvent) continue
     effects.seenEvent = event.id
-    const colors = [COCKTAILS[event.tier].color, COCKTAILS[event.tier].accent, '#fff4ae', '#ffffff']
+    const cocktail = COCKTAIL_THEME[event.tier]
+    const colors = [cocktail.color, cocktail.accent, '#fff4ae', '#ffffff']
     for (let index = 0; index < 28; index += 1) {
       const angle = (Math.PI * 2 * index) / 28 + Math.random() * 0.28
       const speed = 70 + Math.random() * 155

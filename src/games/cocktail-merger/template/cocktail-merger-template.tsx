@@ -1,20 +1,14 @@
 import { RotateCcw, Star } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 
-import {
-  aim,
-  COCKTAILS,
-  createGame,
-  shoot,
-  step,
-  type CocktailMerger,
-} from '@/games/cocktail-merger/domain/cocktail-merger'
+import { aim, createGame, shoot, step, type CocktailMerger } from '@/games/cocktail-merger/logic'
 import {
   drawCocktailMerger,
   screenToLaneX,
-} from '@/games/cocktail-merger/view/cocktail-merger-canvas'
+} from '@/games/cocktail-merger/template/cocktail-merger-canvas'
+import { COCKTAIL_THEME } from '@/games/cocktail-merger/template/cocktail-theme'
 
-export default function CocktailMergerScreen() {
+export default function CocktailMergerTemplate() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const frameRef = useRef(0)
   const gameRef = useRef(createGame())
@@ -137,15 +131,15 @@ export default function CocktailMergerScreen() {
           <div className="text-[11px] font-black tracking-widest text-[#26743a] uppercase">
             Next
           </div>
-          <div className="text-4xl leading-none">{COCKTAILS[game.nextTier].emoji}</div>
+          <div className="text-4xl leading-none">{COCKTAIL_THEME[game.nextTier].emoji}</div>
           <div className="mt-1 truncate text-[10px] font-extrabold">
-            {COCKTAILS[game.nextTier].name}
+            {COCKTAIL_THEME[game.nextTier].name}
           </div>
         </div>
       </div>
 
       <div className="pointer-events-none absolute right-2 bottom-2 left-2 flex min-h-12 items-center justify-center gap-0.5 rounded-full border-2 border-[#3e843d]/80 bg-[#fffcef]/95 px-2 shadow-lg">
-        {COCKTAILS.map((cocktail, tier) => (
+        {COCKTAIL_THEME.map((cocktail, tier) => (
           <span
             key={cocktail.name}
             className={`text-[clamp(18px,5.2vw,26px)] leading-none transition ${

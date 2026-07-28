@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 
-import { CocktailMergerLogo } from '@/games/cocktail-merger/cocktail-merger-logo'
+import { CocktailMergerLogo } from '@/games/cocktail-merger/template/cocktail-merger-logo'
 import type { GameDefinition } from '@/games/game-definition'
 
 export const cocktailMerger = {
@@ -9,5 +9,5 @@ export const cocktailMerger = {
   title: 'Cocktail Merger',
   description: 'Slide, shoot, and merge your way to the ultimate tropical drink.',
   Icon: CocktailMergerLogo,
-  Screen: lazy(() => import('./screens/cocktail-merger-screen')),
+  Screen: lazy(() => import('./template/cocktail-merger-template')),
 } satisfies GameDefinition
