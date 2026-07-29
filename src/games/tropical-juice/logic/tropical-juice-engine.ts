@@ -14,10 +14,19 @@ export type Cocktail = {
 
 export type MergeEvent = {
   id: number
+  cocktailId: number
   x: number
   y: number
   tier: number
   points: number
+}
+
+export type CocktailMergerRules = {
+  startingTierWeights: readonly number[]
+  maxCocktails: number
+  overflowY: number | null
+  radiusGrowth: number
+  releaseShotAfter: number | null
 }
 
 export type CocktailMerger = {
@@ -29,11 +38,13 @@ export type CocktailMerger = {
   launcherX: number
   ready: boolean
   activeShotId: number | null
+  activeShotTime: number
   readyIn: number
   gameOver: boolean
   nextId: number
   eventId: number
   mergeEvents: readonly MergeEvent[]
+  rules: CocktailMergerRules
 }
 
 export type Random = () => number
@@ -57,47 +68,69 @@ const END_RESTITUTION = 0.18
 const COLLISION_FRICTION = 0.16
 const MERGE_MOMENTUM = 0.52
 const READY_DELAY = 0.12
-const MAX_COCKTAILS = 42
 const MAX_STEP = 1 / 90
 const SLEEP_SPEED = 7.5
 const END_GLIDE_START = 585
-
-export function radiusFor(tier: number) {
-  return BASE_RADIUS * RADIUS_GROWTH ** Math.min(tier, TIER_COUNT - 1)
+const DEFAULT_RULES: CocktailMergerRules = {
+  startingTierWeights: [0.62, 0.28, 0.1],
+  maxCocktails: 42,
+  overflowY: LANE.overflowY,
+  radiusGrowth: RADIUS_GROWTH,
+  releaseShotAfter: null,
 }
 
-export function randomStartingTier(random: Random) {
-  const roll = random()
-  return roll < 0.62 ? 0 : roll < 0.9 ? 1 : 2
+export function radiusFor(tier: number, growth = RADIUS_GROWTH) {
+  return BASE_RADIUS * growth ** Math.min(tier, TIER_COUNT - 1)
 }
 
-export function createGame(random: Random = Math.random): CocktailMerger {
+export function randomStartingTier(
+  random: Random,
+  weights: readonly number[] = DEFAULT_RULES.startingTierWeights,
+) {
+  const totalWeight = weights.reduce((total, weight) => total + Math.max(0, weight), 0)
+  if (totalWeight <= 0) return 0
+  const roll = random() * totalWeight
+  let accumulated = 0
+  for (let tier = 0; tier < weights.length; tier += 1) {
+    accumulated += Math.max(0, weights[tier] ?? 0)
+    if (roll < accumulated) return tier
+  }
+  return Math.max(0, weights.length - 1)
+}
+
+export function createGame(
+  random: Random = Math.random,
+  ruleOverrides: Partial<CocktailMergerRules> = {},
+): CocktailMerger {
+  const rules = { ...DEFAULT_RULES, ...ruleOverrides }
   return {
     cocktails: [],
     score: 0,
     bestTier: 0,
-    currentTier: randomStartingTier(random),
-    nextTier: randomStartingTier(random),
+    currentTier: randomStartingTier(random, rules.startingTierWeights),
+    nextTier: randomStartingTier(random, rules.startingTierWeights),
     launcherX: 0,
     ready: true,
     activeShotId: null,
+    activeShotTime: 0,
     readyIn: 0,
     gameOver: false,
     nextId: 1,
     eventId: 1,
     mergeEvents: [],
+    rules,
   }
 }
 
 export function aim(game: CocktailMerger, x: number): CocktailMerger {
   if (!game.ready || game.gameOver) return game
-  const inset = radiusFor(game.currentTier) + 4
+  const inset = radiusFor(game.currentTier, game.rules.radiusGrowth) + 4
   return { ...game, launcherX: clamp(x, -LANE.halfWidth + inset, LANE.halfWidth - inset) }
 }
 
 export function shoot(game: CocktailMerger): CocktailMerger {
   if (!game.ready || game.gameOver || game.activeShotId !== null) return game
-  const launchY = LANE.launchY + radiusFor(game.currentTier) * 0.35
+  const launchY = LANE.launchY + radiusFor(game.currentTier, game.rules.radiusGrowth) * 0.35
   const cocktail = makeCocktail(
     game.nextId,
     game.launcherX,
@@ -105,12 +138,15 @@ export function shoot(game: CocktailMerger): CocktailMerger {
     game.currentTier,
     0,
     SHOT_SPEED,
+    false,
+    game.rules.radiusGrowth,
   )
   return {
     ...game,
     cocktails: [...game.cocktails, cocktail],
     ready: false,
     activeShotId: cocktail.id,
+    activeShotTime: 0,
     nextId: game.nextId + 1,
     mergeEvents: [],
   }
@@ -139,6 +175,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
   let score = game.score
   let bestTier = game.bestTier
   let activeShotId = game.activeShotId
+  let activeShotTime = game.activeShotTime
 
   for (let iteration = 0; iteration < 5; iteration += 1) {
     for (let i = 0; i < moving.length; i += 1) {
@@ -166,11 +203,19 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
               ((first.vx * firstMass + second.vx * secondMass) / totalMass) * MERGE_MOMENTUM,
               ((first.vy * firstMass + second.vy * secondMass) / totalMass) * MERGE_MOMENTUM,
               first.captured || second.captured,
+              game.rules.radiusGrowth,
             ),
           )
           additions.push(merged)
           const points = (tier + 1) * 25
-          events.push({ id: eventId, x: merged.x, y: merged.y, tier, points })
+          events.push({
+            id: eventId,
+            cocktailId: merged.id,
+            x: merged.x,
+            y: merged.y,
+            tier,
+            points,
+          })
           score += points
           bestTier = Math.max(bestTier, tier)
           if (activeShotId === first.id || activeShotId === second.id) activeShotId = nextId
@@ -191,23 +236,36 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
   let currentTier = game.currentTier
   let nextTier = game.nextTier
 
-  if (activeShotId !== null && (!active || active.settled)) {
-    activeShotId = null
-    readyIn = READY_DELAY
+  if (activeShotId !== null) {
+    activeShotTime += dt
+    const timedRelease =
+      game.rules.releaseShotAfter !== null &&
+      activeShotTime >= game.rules.releaseShotAfter
+    if (!active || active.settled || timedRelease) {
+      activeShotId = null
+      readyIn = READY_DELAY
+    }
   } else if (!ready && activeShotId === null) {
     readyIn -= dt
     if (readyIn <= 0) {
       currentTier = nextTier
-      nextTier = randomStartingTier(random)
+      nextTier = randomStartingTier(random, game.rules.startingTierWeights)
       ready = true
       readyIn = 0
+      activeShotTime = 0
     }
   }
 
-  const overflow = cocktails.some(
-    (cocktail) => cocktail.captured && cocktail.y - cocktail.radius < LANE.overflowY,
-  )
-  const gameOver = game.gameOver || overflow || cocktails.length > MAX_COCKTAILS
+  const overflow =
+    game.rules.overflowY !== null &&
+    cocktails.some(
+      (cocktail) =>
+        cocktail.captured &&
+        game.rules.overflowY !== null &&
+        cocktail.y - cocktail.radius < game.rules.overflowY,
+    )
+  const gameOver =
+    game.gameOver || overflow || cocktails.length > game.rules.maxCocktails
 
   return {
     ...game,
@@ -218,6 +276,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
     nextTier,
     ready: gameOver ? false : ready,
     activeShotId: gameOver ? null : activeShotId,
+    activeShotTime,
     readyIn,
     gameOver,
     nextId,
@@ -234,6 +293,7 @@ function makeCocktail(
   vx: number,
   vy: number,
   captured = false,
+  radiusGrowth = RADIUS_GROWTH,
 ): Cocktail {
   return {
     id,
@@ -244,7 +304,7 @@ function makeCocktail(
     vy,
     captured,
     settled: false,
-    radius: radiusFor(tier),
+    radius: radiusFor(tier, radiusGrowth),
   }
 }
 

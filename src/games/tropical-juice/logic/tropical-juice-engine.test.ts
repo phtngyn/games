@@ -10,7 +10,7 @@ import {
   step,
   type Cocktail,
   type CocktailMerger,
-} from './cocktail-merger-engine'
+} from './tropical-juice-engine'
 
 function cocktail(overrides: Partial<Cocktail> & Pick<Cocktail, 'id'>): Cocktail {
   const tier = overrides.tier ?? 0
@@ -44,6 +44,46 @@ describe('cocktail merger', () => {
     expect(randomStartingTier(() => 0.2)).toBe(0)
     expect(randomStartingTier(() => 0.7)).toBe(1)
     expect(randomStartingTier(() => 0.95)).toBe(2)
+  })
+
+  it('supports weighted starting pools with four tiers', () => {
+    const weights = [0.52, 0.27, 0.14, 0.07]
+    expect(randomStartingTier(() => 0.1, weights)).toBe(0)
+    expect(randomStartingTier(() => 0.6, weights)).toBe(1)
+    expect(randomStartingTier(() => 0.85, weights)).toBe(2)
+    expect(randomStartingTier(() => 0.98, weights)).toBe(3)
+  })
+
+  it('can disable overflow and cocktail-count game over for endless play', () => {
+    const game = createGame(() => 0, {
+      maxCocktails: Number.POSITIVE_INFINITY,
+      overflowY: null,
+    })
+    const crowded = {
+      ...game,
+      cocktails: Array.from({ length: 50 }, (_, index) =>
+        cocktail({
+          id: index + 1,
+          tier: index % 10,
+          x: (index % 5) * 80 - 160,
+          y: 350 + Math.floor(index / 5) * 55,
+          captured: true,
+          settled: true,
+        }),
+      ),
+    }
+
+    expect(step(crowded, 1 / 90, () => 0).gameOver).toBe(false)
+  })
+
+  it('can release the launcher on a timer while the previous shot keeps moving', () => {
+    let game = shoot(createGame(() => 0, { releaseShotAfter: 0.25 }))
+    for (let index = 0; index < 40; index += 1) game = step(game, 1 / 60, () => 0)
+
+    expect(game.ready).toBe(true)
+    expect(game.activeShotId).toBeNull()
+    expect(game.cocktails.some(({ settled }) => !settled)).toBe(true)
+    expect(shoot(game).cocktails).toHaveLength(2)
   })
 
   it('aims, shoots, and unlocks the next cocktail after capture', () => {
