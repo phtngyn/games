@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent } from 'react'
 import { play } from 'cuelume'
 import { RefreshCw } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, PointerEvent } from 'react'
 
 import { useShellBar } from '@/app/shell/shell-bar-context'
 import {
@@ -13,6 +13,7 @@ import {
   step,
   type CocktailMerger,
 } from '@/games/tropical-juice/logic'
+
 import {
   AimGuide,
   GameHud,
@@ -25,6 +26,7 @@ import {
   BASE_JUICE_WIDTH,
   BOARD_IMAGE,
   createOrder,
+  juicesForOrder,
   pointerXToLane,
   projectToBoard,
   TROPICAL_RULES,
@@ -47,7 +49,7 @@ export default function TropicalJuiceScreen() {
   const [dragging, setDragging] = useState(false)
   const [mergeBursts, setMergeBursts] = useState<MergeBurstData[]>([])
   const [coins, setCoins] = useState(0)
-  const [orders, setOrders] = useState<JuiceOrder[]>(() => [createOrder(1, 2), createOrder(2, 3)])
+  const [orders, setOrders] = useState<JuiceOrder[]>(() => [createOrder(1), createOrder(2)])
   const ordersRef = useRef(orders)
   const [completedOrderId, setCompletedOrderId] = useState<number | null>(null)
 
@@ -64,7 +66,7 @@ export default function TropicalJuiceScreen() {
     draggingRef.current = false
     orderIdRef.current = 2
 
-    const nextOrders = [createOrder(1, 2), createOrder(2, 3)]
+    const nextOrders = [createOrder(1), createOrder(2)]
     ordersRef.current = nextOrders
     setOrders(nextOrders)
     setCoins(0)
@@ -114,42 +116,10 @@ export default function TropicalJuiceScreen() {
         play('press', { volume: Math.min(0.28, 0.12 + strongestImpact / 4_000) })
         lastClashSoundRef.current = now
       }
-      const fulfilledCocktailIds = new Set<number>()
-      let completedOrder = false
-      for (const event of next.mergeEvents) {
-        const activeOrder = ordersRef.current[0]
-        if (!activeOrder || event.tier !== activeOrder.tier) continue
-
-        completedOrder = true
-        fulfilledCocktailIds.add(event.cocktailId)
-        setCoins((current) => current + activeOrder.reward)
-        setCompletedOrderId(activeOrder.id)
-        const queuedOrder = ordersRef.current[1] ?? createOrder(++orderIdRef.current)
-        const replacementOrder = createOrder(++orderIdRef.current)
-        ordersRef.current = [queuedOrder, replacementOrder]
-        effectTimers.push(
-          setTimeout(() => {
-            setOrders(ordersRef.current)
-            setCompletedOrderId(null)
-          }, 460),
-        )
-      }
-      if (fulfilledCocktailIds.size > 0) {
-        next = {
-          ...next,
-          cocktails: next.cocktails.filter(({ id }) => !fulfilledCocktailIds.has(id)),
-          activeShotId:
-            next.activeShotId !== null && fulfilledCocktailIds.has(next.activeShotId)
-              ? null
-              : next.activeShotId,
-        }
-      }
       gameRef.current = next
       setGame(next)
       if (next.mergeEvents.length > 0) {
-        play(completedOrder ? 'success' : 'sparkle', {
-          volume: completedOrder ? 0.42 : 0.32,
-        })
+        play('sparkle', { volume: 0.32 })
         const bursts = next.mergeEvents.map((event) => {
           const point = projectToBoard(event.x, event.y)
           return { id: event.id, left: point.left, top: point.top, points: event.points }
@@ -219,11 +189,40 @@ export default function TropicalJuiceScreen() {
     setDragging(false)
   }, [])
 
+  const servingCocktailIds = juicesForOrder(orders[0], game.cocktails)
+  const handleServe = useCallback(() => {
+    const activeOrder = ordersRef.current[0]
+    const matchedIds = juicesForOrder(activeOrder, gameRef.current.cocktails)
+    if (!activeOrder || !matchedIds) return
+
+    const servedIds = new Set(matchedIds)
+    publish({
+      ...gameRef.current,
+      cocktails: gameRef.current.cocktails.filter(({ id }) => !servedIds.has(id)),
+      activeShotId:
+        gameRef.current.activeShotId !== null && servedIds.has(gameRef.current.activeShotId)
+          ? null
+          : gameRef.current.activeShotId,
+    })
+    setCoins((current) => current + activeOrder.reward)
+    setCompletedOrderId(activeOrder.id)
+    play('success', { volume: 0.42 })
+
+    const queuedOrder = ordersRef.current[1] ?? createOrder(++orderIdRef.current)
+    const replacementOrder = createOrder(++orderIdRef.current)
+    ordersRef.current = [queuedOrder, replacementOrder]
+    effectTimersRef.current.push(
+      setTimeout(() => {
+        setOrders(ordersRef.current)
+        setCompletedOrderId(null)
+      }, 460),
+    )
+  }, [publish])
+
   const launcher = projectToBoard(game.launcherX, LANE.launchY)
   const radiusGrowth = game.rules?.radiusGrowth ?? TROPICAL_RULES.radiusGrowth
   const launcherWidth =
-    BASE_JUICE_WIDTH *
-    (radiusFor(game.currentTier, radiusGrowth) / radiusFor(0))
+    BASE_JUICE_WIDTH * (radiusFor(game.currentTier, radiusGrowth) / radiusFor(0))
   const launcherStyle = useMemo<CSSProperties>(
     () => ({
       left: `${launcher.left}%`,
@@ -233,10 +232,7 @@ export default function TropicalJuiceScreen() {
     }),
     [launcher.left, launcher.scale, launcher.top, launcherWidth],
   )
-  const guideEnd = useMemo(
-    () => projectToBoard(game.launcherX, LANE.overflowY),
-    [game.launcherX],
-  )
+  const guideEnd = useMemo(() => projectToBoard(game.launcherX, LANE.overflowY), [game.launcherX])
   const guideStart = useMemo(
     () => ({
       left: launcher.left,
@@ -265,20 +261,22 @@ export default function TropicalJuiceScreen() {
         nextTier={game.nextTier}
         orders={orders}
         completedOrderId={completedOrderId}
+        canServe={servingCocktailIds !== null && completedOrderId === null}
+        onServe={handleServe}
       />
 
-      {game.ready ? (
-        <AimGuide start={guideStart} end={guideEnd} dragging={dragging} />
-      ) : null}
+      {game.ready ? <AimGuide start={guideStart} end={guideEnd} dragging={dragging} /> : null}
 
-      {game.cocktails.toSorted((first, second) => second.y - first.y).map((cocktail) => (
-        <JuicePiece key={cocktail.id} cocktail={cocktail} />
-      ))}
+      {game.cocktails
+        .toSorted((first, second) => second.y - first.y)
+        .map((cocktail) => (
+          <JuicePiece key={cocktail.id} cocktail={cocktail} />
+        ))}
       {mergeBursts.map((burst) => (
         <MergeBurst key={burst.id} burst={burst} />
       ))}
       {mergeBursts.length > 0 ? (
-        <span className="pointer-events-none absolute inset-0 z-[15] bg-[#fff6b8] animate-[juice-merge-flash_.3s_ease-out_forwards]" />
+        <span className="pointer-events-none absolute inset-0 z-[15] animate-[juice-merge-flash_.3s_ease-out_forwards] bg-[#fff6b8]" />
       ) : null}
 
       {game.ready ? (

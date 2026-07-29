@@ -1,7 +1,6 @@
 import { LANE } from '@/games/tropical-juice/logic'
 
-export const BOARD_IMAGE =
-  '/games/tropical-juice/assets/board-background-close-perspective.png'
+export const BOARD_IMAGE = '/games/tropical-juice/assets/board-background-close-perspective.png'
 export const ASSET_ROOT = '/games/tropical-juice/assets/sprites'
 export const COIN_IMAGE = '/games/tropical-juice/assets/ui/citrus-coin.png'
 
@@ -37,7 +36,7 @@ export type BoardPoint = {
 
 export type JuiceOrder = {
   id: number
-  tier: number
+  tiers: readonly number[]
   reward: number
 }
 
@@ -50,9 +49,33 @@ export type MergeBurstData = {
 
 export function createOrder(
   id: number,
-  tier = 2 + Math.floor(Math.random() * 4),
+  tiers = Array.from(
+    { length: 1 + Math.floor(Math.random() * 3) },
+    () => 2 + Math.floor(Math.random() * 4),
+  ),
 ): JuiceOrder {
-  return { id, tier, reward: (tier + 1) * 120 }
+  return {
+    id,
+    tiers,
+    reward: tiers.reduce((total, tier) => total + (tier + 1) * 120, 0),
+  }
+}
+
+export function juicesForOrder(
+  order: JuiceOrder | undefined,
+  cocktails: readonly { id: number; tier: number }[],
+): number[] | null {
+  if (!order) return null
+
+  const available = [...cocktails]
+  const matchedIds: number[] = []
+  for (const tier of order.tiers) {
+    const matchIndex = available.findIndex((cocktail) => cocktail.tier === tier)
+    if (matchIndex < 0) return null
+    matchedIds.push(available[matchIndex].id)
+    available.splice(matchIndex, 1)
+  }
+  return matchedIds
 }
 
 export function juiceImage(tier: number) {

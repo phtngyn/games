@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import type { CSSProperties, PointerEventHandler } from 'react'
 
 import { radiusFor, type Cocktail } from '@/games/tropical-juice/logic'
+
 import {
   BASE_JUICE_WIDTH,
   COIN_IMAGE,
@@ -18,7 +19,10 @@ export function JuicePiece({ cocktail }: { cocktail: Cocktail }) {
   const width = BASE_JUICE_WIDTH * (cocktail.radius / radiusFor(0))
 
   return (
-    <span className="pointer-events-none absolute z-[5] will-change-transform" style={pieceStyle(point, width)}>
+    <span
+      className="pointer-events-none absolute z-[5] will-change-transform"
+      style={pieceStyle(point, width)}
+    >
       <JuiceShadow />
       <img
         src={juiceImage(cocktail.tier)}
@@ -36,15 +40,12 @@ export function MergeBurst({ burst }: { burst: MergeBurstData }) {
   )
 
   return (
-    <span
-      className="pointer-events-none absolute z-20 size-1"
-      style={style}
-    >
-      <span className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#fff6a2] shadow-[0_0_18px_#ffd84a] animate-[juice-merge-ring_.55s_ease-out_forwards]" />
+    <span className="pointer-events-none absolute z-20 size-1" style={style}>
+      <span className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 animate-[juice-merge-ring_.55s_ease-out_forwards] rounded-full border-[3px] border-[#fff6a2] shadow-[0_0_18px_#ffd84a]" />
       {Array.from({ length: 8 }, (_, index) => (
         <MergeSpark key={index} index={index} />
       ))}
-      <strong className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[clamp(.9rem,4vw,1.25rem)] font-black whitespace-nowrap text-white [text-shadow:0_2px_2px_#7b3d17,1px_0_0_#7b3d17,-1px_0_0_#7b3d17] animate-[juice-merge-score_.7s_ease-out_forwards]">
+      <strong className="absolute bottom-5 left-1/2 -translate-x-1/2 animate-[juice-merge-score_.7s_ease-out_forwards] text-[clamp(.9rem,4vw,1.25rem)] font-black whitespace-nowrap text-white [text-shadow:0_2px_2px_#7b3d17,1px_0_0_#7b3d17,-1px_0_0_#7b3d17]">
         +{burst.points}
       </strong>
     </span>
@@ -56,29 +57,41 @@ export function GameHud({
   nextTier,
   orders,
   completedOrderId,
+  canServe,
+  onServe,
 }: {
   coins: number
   nextTier: number
   orders: readonly JuiceOrder[]
   completedOrderId: number | null
+  canServe: boolean
+  onServe: () => void
 }) {
   return (
     <>
       <div className="pointer-events-none absolute top-[2.5%] left-[4%] flex h-[6.5%] w-[29%] items-center rounded-full border-[clamp(2px,.65vw,4px)] border-[#4e963b] bg-[#fffdf2]/96 pl-[13%] text-[clamp(1.05rem,5vw,1.75rem)] font-black text-[#6d311f] shadow-lg">
-        <img src={COIN_IMAGE} alt="" className="absolute left-[-7%] aspect-square h-[125%] object-contain drop-shadow-md" />
+        <img
+          src={COIN_IMAGE}
+          alt=""
+          className="absolute left-[-7%] aspect-square h-[125%] object-contain drop-shadow-md"
+        />
         {coins}
       </div>
       <div
         className="pointer-events-none absolute top-[2.5%] right-[4%] grid aspect-square w-[19%] place-items-center rounded-[20%] border-[clamp(2px,.65vw,4px)] border-[#4e963b] bg-[#fffdf2]/96 p-[2%] shadow-lg"
         aria-label="Next juice"
       >
-        <img src={juiceImage(nextTier)} alt="" className="size-[72%] object-contain drop-shadow-sm" />
+        <img
+          src={juiceImage(nextTier)}
+          alt=""
+          className="size-[72%] object-contain drop-shadow-sm"
+        />
         <span className="absolute top-full mt-[2%] text-[clamp(.65rem,3vw,1rem)] leading-none font-black tracking-tight text-[#fffdf2] uppercase [text-shadow:0_2px_2px_#63351f,1px_0_0_#63351f,-1px_0_0_#63351f]">
           Next
         </span>
       </div>
       <div
-        className="pointer-events-none absolute top-[10.1%] left-1/2 flex w-[47%] -translate-x-1/2 justify-between"
+        className="absolute top-[9.5%] left-1/2 flex w-[61%] -translate-x-1/2 justify-between gap-[7%]"
         aria-label="Current orders"
       >
         {orders.map((order, index) => (
@@ -87,6 +100,8 @@ export function GameHud({
             order={order}
             queued={index > 0}
             completed={completedOrderId === order.id}
+            canServe={index === 0 && canServe}
+            onServe={onServe}
           />
         ))}
       </div>
@@ -104,7 +119,12 @@ export function AimGuide({
   dragging: boolean
 }) {
   return (
-    <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      className="pointer-events-none absolute inset-0 size-full overflow-visible"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       <line
         x1={end.left}
         y1={end.top}
@@ -167,7 +187,11 @@ export function LevelRail({ bestTier }: { bestTier: number }) {
     >
       <ol className="flex size-full items-center justify-between gap-[1.5%]">
         {JUICE_LEVELS.map((juice, index) => (
-          <li key={juice} className="flex min-w-0 flex-1 items-center justify-center" aria-label={`Juice level ${index + 1}`}>
+          <li
+            key={juice}
+            className="flex min-w-0 flex-1 items-center justify-center"
+            aria-label={`Juice level ${index + 1}`}
+          >
             <img
               src={juiceImage(index)}
               alt=""
@@ -184,27 +208,63 @@ function OrderTicket({
   order,
   queued,
   completed,
+  canServe,
+  onServe,
 }: {
   order: JuiceOrder
   queued: boolean
   completed: boolean
+  canServe: boolean
+  onServe: () => void
 }) {
   return (
     <article
-      className={`relative flex aspect-[.78] w-[43%] flex-col items-center px-[3%] pt-[7%] pb-[6%] text-[#6d311f] transition duration-300 ${queued ? 'opacity-55 grayscale-[35%]' : ''} ${completed ? 'scale-[1.03] opacity-100 grayscale-0 drop-shadow-[0_0_6px_rgba(255,230,92,.75)]' : ''}`}
+      className={`relative flex aspect-[.82] min-w-0 flex-1 flex-col items-center rounded-[10%] border border-[#d5b46f] bg-[linear-gradient(145deg,rgba(255,253,235,.98),rgba(248,230,184,.97))] px-[8%] pt-[8%] pb-[8%] text-[#6d311f] shadow-[0_5px_10px_rgba(73,40,18,.25),inset_0_0_12px_rgba(255,255,255,.7)] transition duration-300 before:pointer-events-none before:absolute before:inset-[3%] before:rounded-[8%] before:border before:border-white/45 ${queued ? 'scale-[.94] brightness-[.94] grayscale-[18%]' : ''} ${completed ? 'scale-[1.03] opacity-100 drop-shadow-[0_0_8px_rgba(255,230,92,.85)] grayscale-0' : ''}`}
     >
-      <strong className="text-[clamp(.6875rem,2.8vw,.8rem)] leading-none font-black tracking-[-.03em] whitespace-nowrap">Juice Order</strong>
-      <span className="mt-[5%] h-px w-[82%] bg-[#b46b43]/60" />
-      <img src={juiceImage(order.tier)} alt="" className="mt-[2%] min-h-0 w-[78%] flex-1 object-contain drop-shadow-sm" />
-      <span className="flex items-center gap-[.2rem] text-[clamp(.625rem,2.4vw,.7rem)] leading-none font-black">
-        <img src={COIN_IMAGE} alt="" className="size-[.8rem] object-contain" />
+      <strong className="max-w-full text-[clamp(.68rem,2.9vw,.95rem)] leading-none font-black tracking-[-.04em] whitespace-nowrap">
+        {queued ? 'Next Order' : 'Juice Order'}
+      </strong>
+      <span className="mt-[5%] h-px w-full bg-[#b46b43]/60" />
+      <span className="mt-[3%] flex min-h-0 w-full flex-1 items-center justify-center gap-[2%]">
+        {orderJuices(order).map(({ key, tier }) => (
+          <img
+            key={key}
+            src={juiceImage(tier)}
+            alt=""
+            className="max-h-full min-w-0 flex-1 object-contain drop-shadow-sm"
+          />
+        ))}
+      </span>
+      <span className="mt-[2%] flex items-center gap-[.2rem] text-[clamp(.7rem,2.8vw,.9rem)] leading-none font-black">
+        <img src={COIN_IMAGE} alt="" className="size-[clamp(.85rem,3.4vw,1.1rem)] object-contain" />
         {order.reward}
       </span>
+      {queued ? null : (
+        <button
+          type="button"
+          onClick={onServe}
+          disabled={!canServe}
+          className="mt-[4%] w-full rounded-full border-[clamp(1px,.4vw,2px)] border-[#34792f] bg-[#4c9d45] py-[3.5%] text-[clamp(.62rem,2.5vw,.8rem)] leading-none font-black tracking-wide text-white uppercase shadow-sm transition enabled:active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-[#8f8068] disabled:bg-[#b7a98d] disabled:text-[#f3ecdf]"
+        >
+          Serve
+        </button>
+      )}
       {completed ? (
-        <span className="absolute top-[5%] right-[8%] grid size-[clamp(.85rem,4vw,1.1rem)] place-items-center rounded-full bg-[#4c9d45] text-[clamp(.6rem,2.5vw,.75rem)] font-black text-white shadow-sm">✓</span>
+        <span className="absolute top-[5%] right-[8%] grid size-[clamp(.85rem,4vw,1.1rem)] place-items-center rounded-full bg-[#4c9d45] text-[clamp(.6rem,2.5vw,.75rem)] font-black text-white shadow-sm">
+          ✓
+        </span>
       ) : null}
     </article>
   )
+}
+
+function orderJuices(order: JuiceOrder) {
+  const occurrences = new Map<number, number>()
+  return order.tiers.map((tier) => {
+    const occurrence = (occurrences.get(tier) ?? 0) + 1
+    occurrences.set(tier, occurrence)
+    return { key: `${tier}-${occurrence}`, tier }
+  })
 }
 
 function MergeSpark({ index }: { index: number }) {
@@ -218,11 +278,18 @@ function MergeSpark({ index }: { index: number }) {
     } as CSSProperties
   }, [index])
 
-  return <span className="absolute top-1/2 left-1/2 size-2 rounded-full bg-[#fff178] shadow-[0_0_7px_#ffb72e] animate-[juice-merge-spark_.58s_ease-out_forwards]" style={style} />
+  return (
+    <span
+      className="absolute top-1/2 left-1/2 size-2 animate-[juice-merge-spark_.58s_ease-out_forwards] rounded-full bg-[#fff178] shadow-[0_0_7px_#ffb72e]"
+      style={style}
+    />
+  )
 }
 
 function JuiceShadow() {
-  return <span className="absolute right-[4%] bottom-[-2%] h-[12%] w-[76%] rounded-full bg-[#56351f]/35 blur-[3px]" />
+  return (
+    <span className="absolute right-[4%] bottom-[-2%] h-[12%] w-[76%] rounded-full bg-[#56351f]/35 blur-[3px]" />
+  )
 }
 
 function pieceStyle(point: BoardPoint, width: number): CSSProperties {
