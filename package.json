@@ -39,6 +39,7 @@
     "tailwindcss": "catalog:",
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
+    "vite-plugin-pwa": "^1.3.0",
     "vite-plus": "catalog:",
     "vitest": "4.1.10"
   },

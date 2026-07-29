@@ -3,12 +3,53 @@ import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import type { PluginOption } from '@voidzero-dev/vite-plus-core'
+import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 
 function appPlugins(): PluginOption[] {
   // Vite 8 plugins and Vite+ plugins are runtime-compatible but published from separate type roots.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  return [...react(), ...tailwindcss()] as unknown as PluginOption[]
+  return [
+    ...react(),
+    ...tailwindcss(),
+    VitePWA({
+      includeAssets: ['favicon.ico', 'favicon.svg'],
+      manifest: {
+        name: 'Games',
+        short_name: 'Games',
+        description: 'A growing collection of small, thoughtfully made games.',
+        theme_color: '#fafafa',
+        background_color: '#fafafa',
+        display: 'standalone',
+        start_url: '/',
+        scope: '/',
+        icons: [
+          {
+            src: '/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: '/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+          {
+            src: '/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+        ],
+      },
+      registerType: 'autoUpdate',
+      workbox: {
+        globPatterns: ['**/*.{css,html,ico,js,json,png,svg,woff2}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        navigateFallback: '/index.html',
+      },
+    }),
+  ] as unknown as PluginOption[]
 }
 
 export default defineConfig({
