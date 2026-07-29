@@ -19,10 +19,12 @@ export const JUICE_LEVELS = [
 ] as const
 
 export const BASE_JUICE_WIDTH = 10
+const TABLE_NEAR_HALF_WIDTH = 46.5
+const TABLE_FAR_HALF_WIDTH = 33.5
 export const TROPICAL_RULES = {
   startingTierWeights: [1, 0, 0, 0],
   maxCocktails: Number.POSITIVE_INFINITY,
-  overflowY: null,
+  overflowY: LANE.overflowY,
   radiusGrowth: 1.2,
   releaseShotAfter: 0.85,
 } as const
@@ -59,17 +61,17 @@ export function juiceImage(tier: number) {
 
 export function projectToBoard(x: number, y: number): BoardPoint {
   const progress = Math.max(0, Math.min(1, y / LANE.length)) ** 1.04
-  const halfWidth = mix(44, 33.5, progress)
+  const halfWidth = mix(TABLE_NEAR_HALF_WIDTH, TABLE_FAR_HALF_WIDTH, progress)
   return {
     left: 50 + (x / LANE.halfWidth) * halfWidth,
-    top: mix(72.5, 25, progress),
+    top: mix(74, 25, progress),
     scale: mix(1, 0.74, progress),
   }
 }
 
 export function pointerXToLane(clientX: number, boardBounds: DOMRect) {
   const screenPercent = (clientX - boardBounds.left) / boardBounds.width
-  return ((screenPercent - 0.5) / 0.44) * LANE.halfWidth
+  return ((screenPercent - 0.5) / (TABLE_NEAR_HALF_WIDTH / 100)) * LANE.halfWidth
 }
 
 function mix(from: number, to: number, progress: number) {

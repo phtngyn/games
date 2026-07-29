@@ -140,7 +140,7 @@ export function Launcher({
   return (
     <button
       type="button"
-      aria-label={`Drag to choose a lane, pull down, and release to shoot the ${JUICE_LEVELS[tier].replaceAll('_', ' ')}`}
+      aria-label={`Drag left or right and release to shoot the ${JUICE_LEVELS[tier].replaceAll('_', ' ')}`}
       className={`absolute z-10 touch-none border-0 bg-transparent p-0 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       style={style}
       onPointerDown={onPointerDown}

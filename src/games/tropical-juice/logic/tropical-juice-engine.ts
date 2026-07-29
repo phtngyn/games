@@ -52,10 +52,10 @@ export type Random = () => number
 export const LANE = {
   halfWidth: 330,
   length: 1_000,
-  launchY: 54,
+  launchY: 0,
   endZoneStart: 690,
   endStopY: 955,
-  overflowY: 470,
+  overflowY: 224,
 } as const
 
 const BASE_RADIUS = 33
@@ -235,6 +235,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
   let readyIn = game.readyIn
   let currentTier = game.currentTier
   let nextTier = game.nextTier
+  let launcherX = game.launcherX
 
   if (activeShotId !== null) {
     activeShotTime += dt
@@ -253,6 +254,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
       ready = true
       readyIn = 0
       activeShotTime = 0
+      launcherX = 0
     }
   }
 
@@ -274,6 +276,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
     bestTier,
     currentTier,
     nextTier,
+    launcherX,
     ready: gameOver ? false : ready,
     activeShotId: gameOver ? null : activeShotId,
     activeShotTime,

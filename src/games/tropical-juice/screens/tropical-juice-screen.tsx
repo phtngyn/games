@@ -42,11 +42,9 @@ export default function TropicalJuiceScreen() {
   const gameRef = useRef(createGame(Math.random, TROPICAL_RULES))
   if (!gameRef.current.rules) gameRef.current = createGame(Math.random, TROPICAL_RULES)
   const draggingRef = useRef(false)
-  const dragStartYRef = useRef(0)
   const orderIdRef = useRef(2)
   const [game, setGame] = useState(gameRef.current)
   const [dragging, setDragging] = useState(false)
-  const [pullPercent, setPullPercent] = useState(0)
   const [mergeBursts, setMergeBursts] = useState<MergeBurstData[]>([])
   const [coins, setCoins] = useState(0)
   const [orders, setOrders] = useState<JuiceOrder[]>(() => [createOrder(1, 2), createOrder(2, 3)])
@@ -73,7 +71,6 @@ export default function TropicalJuiceScreen() {
     setCompletedOrderId(null)
     setMergeBursts([])
     setDragging(false)
-    setPullPercent(0)
     publish(createGame(Math.random, TROPICAL_RULES))
     play('release', { volume: 0.24 })
   }, [publish])
@@ -190,7 +187,6 @@ export default function TropicalJuiceScreen() {
     (event: PointerEvent<HTMLButtonElement>) => {
       if (!gameRef.current.ready || gameRef.current.gameOver) return
       draggingRef.current = true
-      dragStartYRef.current = event.clientY
       event.currentTarget.setPointerCapture(event.pointerId)
       setDragging(true)
       aimFromPointer(event.clientX)
@@ -200,10 +196,8 @@ export default function TropicalJuiceScreen() {
 
   const handlePointerMove = useCallback(
     (event: PointerEvent<HTMLButtonElement>) => {
-      if (!draggingRef.current || !boardRef.current) return
+      if (!draggingRef.current) return
       aimFromPointer(event.clientX)
-      const height = boardRef.current.getBoundingClientRect().height
-      setPullPercent(Math.min(10, Math.max(0, ((event.clientY - dragStartYRef.current) / height) * 100)))
     },
     [aimFromPointer],
   )
@@ -214,7 +208,6 @@ export default function TropicalJuiceScreen() {
       aimFromPointer(event.clientX)
       draggingRef.current = false
       setDragging(false)
-      setPullPercent(0)
       play('release', { volume: 0.3 })
       publish(shoot(gameRef.current))
     },
@@ -224,7 +217,6 @@ export default function TropicalJuiceScreen() {
   const handlePointerCancel = useCallback(() => {
     draggingRef.current = false
     setDragging(false)
-    setPullPercent(0)
   }, [])
 
   const launcher = projectToBoard(game.launcherX, LANE.launchY)
@@ -235,23 +227,23 @@ export default function TropicalJuiceScreen() {
   const launcherStyle = useMemo<CSSProperties>(
     () => ({
       left: `${launcher.left}%`,
-      top: `${launcher.top + pullPercent}%`,
+      top: `${launcher.top}%`,
       width: `${launcherWidth}%`,
       transform: `translate(-50%, -50%) scale(${launcher.scale})`,
     }),
-    [launcher.left, launcher.scale, launcher.top, launcherWidth, pullPercent],
+    [launcher.left, launcher.scale, launcher.top, launcherWidth],
   )
   const guideEnd = useMemo(
-    () => projectToBoard(game.launcherX, LANE.endStopY),
+    () => projectToBoard(game.launcherX, LANE.overflowY),
     [game.launcherX],
   )
   const guideStart = useMemo(
     () => ({
       left: launcher.left,
-      top: launcher.top + pullPercent,
+      top: launcher.top,
       scale: launcher.scale,
     }),
-    [launcher.left, launcher.scale, launcher.top, pullPercent],
+    [launcher.left, launcher.scale, launcher.top],
   )
 
   return (
@@ -299,6 +291,22 @@ export default function TropicalJuiceScreen() {
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
         />
+      ) : null}
+
+      {game.gameOver ? (
+        <div className="absolute inset-0 z-30 grid place-items-center bg-[#4b210f]/55 px-6 backdrop-blur-[2px]">
+          <div className="w-full max-w-72 rounded-3xl border-4 border-[#4e963b] bg-[#fffdf2] p-6 text-center shadow-2xl">
+            <h2 className="text-3xl font-black text-[#6d311f]">Game over!</h2>
+            <p className="mt-2 font-bold text-[#8b5637]">The juice pile reached the deadline.</p>
+            <button
+              type="button"
+              onClick={resetGame}
+              className="mt-5 rounded-full bg-[#4e963b] px-7 py-3 text-lg font-black text-white shadow-md active:translate-y-0.5"
+            >
+              Play again
+            </button>
+          </div>
+        </div>
       ) : null}
 
       <LevelRail bestTier={game.bestTier} />

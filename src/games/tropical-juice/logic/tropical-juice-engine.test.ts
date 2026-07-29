@@ -76,12 +76,27 @@ describe('cocktail merger', () => {
     expect(step(crowded, 1 / 90, () => 0).gameOver).toBe(false)
   })
 
+  it('ends the game when the captured juice pile reaches the deadline', () => {
+    const radius = radiusFor(0)
+    const game = withCocktails([
+      cocktail({
+        id: 1,
+        y: LANE.overflowY + radius - 1,
+        captured: true,
+        settled: true,
+      }),
+    ])
+
+    expect(step(game, 1 / 90, () => 0).gameOver).toBe(true)
+  })
+
   it('can release the launcher on a timer while the previous shot keeps moving', () => {
-    let game = shoot(createGame(() => 0, { releaseShotAfter: 0.25 }))
+    let game = shoot(aim(createGame(() => 0, { releaseShotAfter: 0.25 }), 180))
     for (let index = 0; index < 40; index += 1) game = step(game, 1 / 60, () => 0)
 
     expect(game.ready).toBe(true)
     expect(game.activeShotId).toBeNull()
+    expect(game.launcherX).toBe(0)
     expect(game.cocktails.some(({ settled }) => !settled)).toBe(true)
     expect(shoot(game).cocktails).toHaveLength(2)
   })
