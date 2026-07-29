@@ -62,10 +62,11 @@ const BASE_RADIUS = 33
 const RADIUS_GROWTH = 1.115
 const SHOT_SPEED = 1_160
 const MAX_SPEED = 1_480
-const BALL_RESTITUTION = 0.34
+const BALL_RESTITUTION = 0.5
 const WALL_RESTITUTION = 0.44
 const END_RESTITUTION = 0.18
 const COLLISION_FRICTION = 0.16
+const COLLISION_REACH = 1.08
 const MERGE_MOMENTUM = 0.52
 const READY_DELAY = 0.12
 const MAX_STEP = 1 / 90
@@ -313,7 +314,7 @@ function makeCocktail(
 
 function integrate(cocktail: Cocktail, dt: number): Cocktail {
   const endFactor = smoothstep(END_GLIDE_START, LANE.endStopY, cocktail.y)
-  const drag = mix(0.76, 2.15, endFactor)
+  const drag = mix(0.76, 1.35, endFactor)
   const damping = Math.exp(-drag * dt)
   const next = {
     ...cocktail,
@@ -366,7 +367,7 @@ function constrain(cocktail: Cocktail): Cocktail {
 
 function overlaps(first: Cocktail, second: Cocktail) {
   const distance = Math.hypot(second.x - first.x, second.y - first.y)
-  return distance < first.radius + second.radius
+  return distance < (first.radius + second.radius) * COLLISION_REACH
 }
 
 function collide(first: Cocktail, second: Cocktail) {
@@ -375,7 +376,7 @@ function collide(first: Cocktail, second: Cocktail) {
   const distance = Math.max(Math.hypot(dx, dy), 0.001)
   const nx = dx / distance
   const ny = dy / distance
-  const overlap = first.radius + second.radius - distance
+  const overlap = (first.radius + second.radius) * COLLISION_REACH - distance
   const firstInverseMass = 1 / mass(first)
   const secondInverseMass = 1 / mass(second)
   const inverseMass = firstInverseMass + secondInverseMass

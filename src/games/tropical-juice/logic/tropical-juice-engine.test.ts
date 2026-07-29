@@ -148,6 +148,27 @@ describe('cocktail merger', () => {
     expect(next.cocktails.find(({ id }) => id === 2)?.captured).toBe(true)
   })
 
+  it('gives far-end drinks a forgiving collision and a strong push', () => {
+    const incoming = cocktail({
+      id: 1,
+      y: 700,
+      vy: 900,
+    })
+    const target = cocktail({
+      id: 2,
+      tier: 1,
+      y: 700 + (radiusFor(0) + radiusFor(1)) * 1.04,
+      captured: true,
+      settled: true,
+    })
+
+    const next = step(withCocktails([incoming, target], incoming.id), 1 / 90, () => 0)
+    const pushed = next.cocktails.find(({ id }) => id === target.id)
+
+    expect(pushed?.vy).toBeGreaterThan(580)
+    expect(pushed?.settled).toBe(false)
+  })
+
   it('keeps recoiling drinks on the player side of the board', () => {
     const game = withCocktails([cocktail({ id: 1, y: 2, vy: -400 })], 1)
 
