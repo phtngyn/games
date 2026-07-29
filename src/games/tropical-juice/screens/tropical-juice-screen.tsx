@@ -27,12 +27,21 @@ import {
   BOARD_IMAGE,
   createOrder,
   juicesForOrder,
+  orderDifficulty,
   pointerXToLane,
   projectToBoard,
   TROPICAL_RULES,
   type JuiceOrder,
   type MergeBurstData,
 } from '../tropical-juice-config'
+
+type TimedOrder = {
+  order: JuiceOrder
+  startedAt: number
+  expiresAt: number
+}
+
+const NO_SERVEABLE_ORDERS = new Set<number>()
 
 export default function TropicalJuiceScreen() {
   const setShellBar = useShellBar()
@@ -45,12 +54,18 @@ export default function TropicalJuiceScreen() {
   if (!gameRef.current.rules) gameRef.current = createGame(Math.random, TROPICAL_RULES)
   const draggingRef = useRef(false)
   const orderIdRef = useRef(2)
+  const resolvedOrdersRef = useRef(0)
+  const sessionStartedAtRef = useRef(performance.now())
+  const initialOrderTimeRef = useRef(sessionStartedAtRef.current)
   const [game, setGame] = useState(gameRef.current)
   const [dragging, setDragging] = useState(false)
   const [mergeBursts, setMergeBursts] = useState<MergeBurstData[]>([])
   const [coins, setCoins] = useState(0)
-  const [orders, setOrders] = useState<JuiceOrder[]>(() => [createOrder(1), createOrder(2)])
-  const ordersRef = useRef(orders)
+  const [orderSlots, setOrderSlots] = useState<TimedOrder[]>(() => [
+    timeOrder(createOrder(1), initialOrderTimeRef.current),
+    timeOrder(createOrder(2), initialOrderTimeRef.current),
+  ])
+  const ordersRef = useRef(orderSlots)
   const [completedOrderId, setCompletedOrderId] = useState<number | null>(null)
 
   const publish = useCallback((next: CocktailMerger) => {
@@ -65,10 +80,15 @@ export default function TropicalJuiceScreen() {
     lastClashSoundRef.current = 0
     draggingRef.current = false
     orderIdRef.current = 2
+    resolvedOrdersRef.current = 0
+    sessionStartedAtRef.current = performance.now()
 
-    const nextOrders = [createOrder(1), createOrder(2)]
+    const nextOrders = [
+      timeOrder(createOrder(1), sessionStartedAtRef.current),
+      timeOrder(createOrder(2), sessionStartedAtRef.current),
+    ]
     ordersRef.current = nextOrders
-    setOrders(nextOrders)
+    setOrderSlots(nextOrders)
     setCoins(0)
     setCompletedOrderId(null)
     setMergeBursts([])
@@ -118,6 +138,30 @@ export default function TropicalJuiceScreen() {
       }
       gameRef.current = next
       setGame(next)
+      if (!next.gameOver) {
+        const currentOrders = ordersRef.current
+        let penalty = 0
+        let replaced = false
+        const elapsedSeconds = (now - sessionStartedAtRef.current) / 1_000
+        const refreshedOrders = currentOrders.map((slot) => {
+          if (now < slot.expiresAt) return slot
+          replaced = true
+          penalty += slot.order.reward / 2
+          resolvedOrdersRef.current += 1
+          const replacement = createOrder(
+            ++orderIdRef.current,
+            undefined,
+            orderDifficulty(elapsedSeconds, resolvedOrdersRef.current),
+          )
+          return timeOrder(replacement, now)
+        })
+        if (replaced) {
+          ordersRef.current = refreshedOrders
+          setOrderSlots(refreshedOrders)
+          setCoins((current) => current - penalty)
+          play('press', { volume: 0.34 })
+        }
+      }
       if (next.mergeEvents.length > 0) {
         play('sparkle', { volume: 0.32 })
         const bursts = next.mergeEvents.map((event) => {
@@ -189,11 +233,21 @@ export default function TropicalJuiceScreen() {
     setDragging(false)
   }, [])
 
-  const servingCocktailIds = juicesForOrder(orders[0], game.cocktails)
-  const handleServe = useCallback(() => {
-    const activeOrder = ordersRef.current[0]
+  const serveableOrderIds = useMemo(
+    () =>
+      new Set(
+        orderSlots
+          .filter(({ order }) => juicesForOrder(order, game.cocktails) !== null)
+          .map(({ order }) => order.id),
+      ),
+    [game.cocktails, orderSlots],
+  )
+  const handleServe = useCallback((orderId: number) => {
+    const slotIndex = ordersRef.current.findIndex(({ order }) => order.id === orderId)
+    const activeSlot = ordersRef.current[slotIndex]
+    const activeOrder = activeSlot?.order
     const matchedIds = juicesForOrder(activeOrder, gameRef.current.cocktails)
-    if (!activeOrder || !matchedIds) return
+    if (!activeOrder || slotIndex < 0 || !matchedIds) return
 
     const servedIds = new Set(matchedIds)
     publish({
@@ -208,16 +262,30 @@ export default function TropicalJuiceScreen() {
     setCompletedOrderId(activeOrder.id)
     play('success', { volume: 0.42 })
 
-    const queuedOrder = ordersRef.current[1] ?? createOrder(++orderIdRef.current)
-    const replacementOrder = createOrder(++orderIdRef.current)
-    ordersRef.current = [queuedOrder, replacementOrder]
+    resolvedOrdersRef.current += 1
+    const now = performance.now()
+    const elapsedSeconds = (now - sessionStartedAtRef.current) / 1_000
+    const replacementOrder = createOrder(
+      ++orderIdRef.current,
+      undefined,
+      orderDifficulty(elapsedSeconds, resolvedOrdersRef.current),
+    )
+    const nextOrders = ordersRef.current.with(slotIndex, timeOrder(replacementOrder, now))
+    ordersRef.current = nextOrders
+    setOrderSlots(nextOrders)
     effectTimersRef.current.push(
       setTimeout(() => {
-        setOrders(ordersRef.current)
         setCompletedOrderId(null)
       }, 460),
     )
   }, [publish])
+  const displayedOrders = useMemo(() => orderSlots.map(({ order }) => order), [orderSlots])
+  const orderProgress = new Map(
+    orderSlots.map((slot) => [
+      slot.order.id,
+      (performance.now() - slot.startedAt) / (slot.expiresAt - slot.startedAt),
+    ]),
+  )
 
   const launcher = projectToBoard(game.launcherX, LANE.launchY)
   const radiusGrowth = game.rules?.radiusGrowth ?? TROPICAL_RULES.radiusGrowth
@@ -259,9 +327,10 @@ export default function TropicalJuiceScreen() {
       <GameHud
         coins={coins}
         nextTier={game.nextTier}
-        orders={orders}
+        orders={displayedOrders}
         completedOrderId={completedOrderId}
-        canServe={servingCocktailIds !== null && completedOrderId === null}
+        orderProgress={orderProgress}
+        serveableOrderIds={completedOrderId === null ? serveableOrderIds : NO_SERVEABLE_ORDERS}
         onServe={handleServe}
       />
 
@@ -310,4 +379,12 @@ export default function TropicalJuiceScreen() {
       <LevelRail bestTier={game.bestTier} />
     </section>
   )
+}
+
+function timeOrder(order: JuiceOrder, startedAt: number): TimedOrder {
+  return {
+    order,
+    startedAt,
+    expiresAt: startedAt + order.timeLimitSeconds * 1_000,
+  }
 }

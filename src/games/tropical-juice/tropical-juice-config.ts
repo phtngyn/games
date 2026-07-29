@@ -38,6 +38,7 @@ export type JuiceOrder = {
   id: number
   tiers: readonly number[]
   reward: number
+  timeLimitSeconds: number
 }
 
 export type MergeBurstData = {
@@ -49,16 +50,27 @@ export type MergeBurstData = {
 
 export function createOrder(
   id: number,
-  tiers = Array.from(
-    { length: 1 + Math.floor(Math.random() * 3) },
-    () => 2 + Math.floor(Math.random() * 4),
-  ),
+  tiers?: readonly number[],
+  difficulty = 0,
+  random: () => number = Math.random,
 ): JuiceOrder {
+  const normalizedDifficulty = Math.max(0, Math.min(1, difficulty))
+  const generatedTiers =
+    tiers ??
+    Array.from(
+      { length: randomOrderSize(normalizedDifficulty, random) },
+      () => 2 + Math.floor(random() * (4 + Math.floor(normalizedDifficulty * 2))),
+    )
   return {
     id,
-    tiers,
-    reward: tiers.reduce((total, tier) => total + (tier + 1) * 120, 0),
+    tiers: generatedTiers,
+    reward: generatedTiers.reduce((total, tier) => total + (tier + 1) * 120, 0),
+    timeLimitSeconds: Math.round(100 - normalizedDifficulty * 35),
   }
+}
+
+export function orderDifficulty(elapsedSeconds: number, resolvedOrders: number) {
+  return Math.min(1, elapsedSeconds / 360 + resolvedOrders / 40)
 }
 
 export function juicesForOrder(
@@ -99,4 +111,10 @@ export function pointerXToLane(clientX: number, boardBounds: DOMRect) {
 
 function mix(from: number, to: number, progress: number) {
   return from + (to - from) * progress
+}
+
+function randomOrderSize(difficulty: number, random: () => number) {
+  const maximum = difficulty < 0.25 ? 2 : difficulty < 0.65 ? 3 : 4
+  const minimum = difficulty < 0.45 ? 1 : 2
+  return minimum + Math.floor(random() * (maximum - minimum + 1))
 }

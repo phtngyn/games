@@ -8,6 +8,22 @@ describe('juice orders', () => {
       id: 7,
       tiers: [2, 4, 3],
       reward: 1_440,
+      timeLimitSeconds: 100,
+    })
+  })
+
+  it('makes later orders larger, more varied, and faster', () => {
+    expect(createOrder(1, undefined, 0, () => 0.99)).toEqual({
+      id: 1,
+      tiers: [5, 5],
+      reward: 1_440,
+      timeLimitSeconds: 100,
+    })
+    expect(createOrder(2, undefined, 1, () => 0.99)).toEqual({
+      id: 2,
+      tiers: [7, 7, 7, 7],
+      reward: 3_840,
+      timeLimitSeconds: 65,
     })
   })
 
