@@ -3,27 +3,27 @@ import { describe, expect, it } from 'vitest'
 import { createOrder, juicesForOrder } from './tropical-juice-config'
 
 describe('juice orders', () => {
-  it('contains the requested one to three juices and totals their rewards', () => {
+  it('contains the requested juices and totals their rewards', () => {
     expect(createOrder(7, [2, 4, 3])).toEqual({
       id: 7,
       tiers: [2, 4, 3],
       reward: 1_440,
-      timeLimitSeconds: 100,
+      timeLimitSeconds: 120,
     })
   })
 
-  it('makes later orders larger, more varied, and faster', () => {
+  it('keeps early orders simple and only grows later orders to two juices', () => {
     expect(createOrder(1, undefined, 0, () => 0.99)).toEqual({
       id: 1,
-      tiers: [5, 5],
-      reward: 1_440,
-      timeLimitSeconds: 100,
+      tiers: [3],
+      reward: 480,
+      timeLimitSeconds: 120,
     })
     expect(createOrder(2, undefined, 1, () => 0.99)).toEqual({
       id: 2,
-      tiers: [7, 7, 7, 7],
-      reward: 3_840,
-      timeLimitSeconds: 65,
+      tiers: [5, 5],
+      reward: 1_440,
+      timeLimitSeconds: 90,
     })
   })
 

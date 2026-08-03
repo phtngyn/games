@@ -42,6 +42,7 @@ type TimedOrder = {
 }
 
 const NO_SERVEABLE_ORDERS = new Set<number>()
+const SHOOTING_FIELD_TOP = 0.3
 
 export default function TropicalJuiceScreen() {
   const setShellBar = useShellBar()
@@ -198,8 +199,17 @@ export default function TropicalJuiceScreen() {
   }, [])
 
   const handlePointerDown = useCallback(
-    (event: PointerEvent<HTMLButtonElement>) => {
+    (event: PointerEvent<HTMLElement>) => {
       if (!gameRef.current.ready || gameRef.current.gameOver) return
+      if (event.pointerType === 'mouse' && event.button !== 0) return
+
+      const interactiveControl =
+        event.target instanceof Element ? event.target.closest('button') : null
+      if (interactiveControl && !interactiveControl.hasAttribute('data-juice-launcher')) return
+
+      const bounds = event.currentTarget.getBoundingClientRect()
+      if (event.clientY < bounds.top + bounds.height * SHOOTING_FIELD_TOP) return
+
       draggingRef.current = true
       event.currentTarget.setPointerCapture(event.pointerId)
       setDragging(true)
@@ -209,7 +219,7 @@ export default function TropicalJuiceScreen() {
   )
 
   const handlePointerMove = useCallback(
-    (event: PointerEvent<HTMLButtonElement>) => {
+    (event: PointerEvent<HTMLElement>) => {
       if (!draggingRef.current) return
       aimFromPointer(event.clientX)
     },
@@ -217,7 +227,7 @@ export default function TropicalJuiceScreen() {
   )
 
   const handlePointerUp = useCallback(
-    (event: PointerEvent<HTMLButtonElement>) => {
+    (event: PointerEvent<HTMLElement>) => {
       if (!draggingRef.current) return
       aimFromPointer(event.clientX)
       draggingRef.current = false
@@ -313,10 +323,12 @@ export default function TropicalJuiceScreen() {
   return (
     <section
       ref={boardRef}
-      className={`relative h-[calc(100dvh-3.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] touch-none overflow-hidden bg-[#6d3919] select-none [&_img]:pointer-events-none [&_img]:select-none [&_img]:[-webkit-user-drag:none] ${
-        mergeBursts.length > 0 ? 'animate-[juice-board-shake_.24s_ease-out]' : ''
-      }`}
+      className="relative h-[calc(100dvh-3.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] touch-none overflow-hidden bg-[#6d3919] select-none [&_img]:pointer-events-none [&_img]:select-none [&_img]:[-webkit-user-drag:none]"
       aria-label="Tropical Juice game board"
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
     >
       <img
         src={BOARD_IMAGE}
@@ -345,7 +357,7 @@ export default function TropicalJuiceScreen() {
         <MergeBurst key={burst.id} burst={burst} />
       ))}
       {mergeBursts.length > 0 ? (
-        <span className="pointer-events-none absolute inset-0 z-[15] animate-[juice-merge-flash_.3s_ease-out_forwards] bg-[#fff6b8]" />
+        <span className="pointer-events-none absolute inset-0 z-[15] animate-[juice-merge-flash_.22s_ease-out_forwards] bg-[#fff6b8]" />
       ) : null}
 
       {game.ready ? (
@@ -353,10 +365,6 @@ export default function TropicalJuiceScreen() {
           tier={game.currentTier}
           dragging={dragging}
           style={launcherStyle}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerCancel}
         />
       ) : null}
 

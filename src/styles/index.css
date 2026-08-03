@@ -120,8 +120,17 @@
     background: var(--background);
     overscroll-behavior: none;
     overflow-x: hidden;
+    touch-action: manipulation;
+    user-select: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+  }
+
+  img,
+  svg {
+    -webkit-user-drag: none;
   }
 
   button,
@@ -138,7 +147,7 @@
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.9);
+    transform: translate(-50%, -50%) scale(1.35);
   }
 }
 
@@ -149,11 +158,7 @@
   }
   to {
     opacity: 0;
-    transform: translate(
-        calc(-50% + var(--spark-x)),
-        calc(-50% + var(--spark-y))
-      )
-      scale(0.2);
+    transform: translate(calc(-50% + var(--spark-x)), calc(-50% + var(--spark-y))) scale(0.2);
   }
 }
 
@@ -164,17 +169,17 @@
   }
   25% {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1.12);
+    transform: translate(-50%, 0) scale(1.04);
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -34px) scale(1);
+    transform: translate(-50%, -24px) scale(1);
   }
 }
 
 @keyframes juice-merge-flash {
   from {
-    opacity: 0.38;
+    opacity: 0.12;
   }
   to {
     opacity: 0;

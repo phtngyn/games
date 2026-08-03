@@ -59,13 +59,13 @@ export function createOrder(
     tiers ??
     Array.from(
       { length: randomOrderSize(normalizedDifficulty, random) },
-      () => 2 + Math.floor(random() * (4 + Math.floor(normalizedDifficulty * 2))),
+      () => 1 + Math.floor(random() * (3 + Math.floor(normalizedDifficulty * 2))),
     )
   return {
     id,
     tiers: generatedTiers,
     reward: generatedTiers.reduce((total, tier) => total + (tier + 1) * 120, 0),
-    timeLimitSeconds: Math.round(100 - normalizedDifficulty * 35),
+    timeLimitSeconds: Math.round(120 - normalizedDifficulty * 30),
   }
 }
 
@@ -114,7 +114,7 @@ function mix(from: number, to: number, progress: number) {
 }
 
 function randomOrderSize(difficulty: number, random: () => number) {
-  const maximum = difficulty < 0.25 ? 2 : difficulty < 0.65 ? 3 : 4
-  const minimum = difficulty < 0.45 ? 1 : 2
+  const maximum = difficulty < 0.5 ? 1 : 2
+  const minimum = 1
   return minimum + Math.floor(random() * (maximum - minimum + 1))
 }

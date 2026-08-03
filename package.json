@@ -15,6 +15,7 @@
     "test": "vp test",
     "typecheck": "vp check --no-fmt"
   },
+  "packageManager": "pnpm@12.0.0-beta.3",
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
     "alchemy": "catalog:",

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import type { CSSProperties, PointerEventHandler } from 'react'
+import type { CSSProperties } from 'react'
 
 import { radiusFor, type Cocktail } from '@/games/tropical-juice/logic'
 
@@ -41,11 +41,11 @@ export function MergeBurst({ burst }: { burst: MergeBurstData }) {
 
   return (
     <span className="pointer-events-none absolute z-20 size-1" style={style}>
-      <span className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 animate-[juice-merge-ring_.55s_ease-out_forwards] rounded-full border-[3px] border-[#fff6a2] shadow-[0_0_18px_#ffd84a]" />
-      {Array.from({ length: 8 }, (_, index) => (
+      <span className="absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2 animate-[juice-merge-ring_.42s_ease-out_forwards] rounded-full border-2 border-[#fff6a2]/80 shadow-[0_0_10px_#ffd84a]" />
+      {Array.from({ length: 4 }, (_, index) => (
         <MergeSpark key={index} index={index} />
       ))}
-      <strong className="absolute bottom-5 left-1/2 -translate-x-1/2 animate-[juice-merge-score_.7s_ease-out_forwards] text-[clamp(.9rem,4vw,1.25rem)] font-black whitespace-nowrap text-white [text-shadow:0_2px_2px_#7b3d17,1px_0_0_#7b3d17,-1px_0_0_#7b3d17]">
+      <strong className="absolute bottom-4 left-1/2 -translate-x-1/2 animate-[juice-merge-score_.55s_ease-out_forwards] text-[clamp(.8rem,3.5vw,1.1rem)] font-black whitespace-nowrap text-white [text-shadow:0_2px_2px_#7b3d17]">
         +{burst.points}
       </strong>
     </span>
@@ -93,7 +93,7 @@ export function GameHud({
         />
       </div>
       <div
-        className="absolute top-[9.5%] left-1/2 flex w-[61%] -translate-x-1/2 justify-between gap-[7%]"
+        className="absolute top-[9.5%] left-1/2 z-30 flex w-[61%] -translate-x-1/2 justify-between gap-[7%] isolate"
         aria-label="Current orders"
       >
         {orders.map((order) => (
@@ -146,29 +146,18 @@ export function Launcher({
   tier,
   dragging,
   style,
-  onPointerDown,
-  onPointerMove,
-  onPointerUp,
-  onPointerCancel,
 }: {
   tier: number
   dragging: boolean
   style: CSSProperties
-  onPointerDown: PointerEventHandler<HTMLButtonElement>
-  onPointerMove: PointerEventHandler<HTMLButtonElement>
-  onPointerUp: PointerEventHandler<HTMLButtonElement>
-  onPointerCancel: PointerEventHandler<HTMLButtonElement>
 }) {
   return (
     <button
       type="button"
-      aria-label={`Drag left or right and release to shoot the ${JUICE_LEVELS[tier].replaceAll('_', ' ')}`}
+      data-juice-launcher
+      aria-label={`Touch anywhere below the line and release to shoot the ${JUICE_LEVELS[tier].replaceAll('_', ' ')}`}
       className={`absolute z-10 touch-none border-0 bg-transparent p-0 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       style={style}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerCancel}
     >
       <JuiceShadow />
       <img
@@ -227,7 +216,7 @@ function OrderTicket({
   )
   return (
     <article
-      className={`relative flex aspect-[.82] min-w-0 flex-1 flex-col items-center rounded-[10%] border border-[#d5b46f] bg-[linear-gradient(145deg,rgba(255,253,235,.98),rgba(248,230,184,.97))] px-[8%] pt-[8%] pb-[8%] text-[#6d311f] shadow-[0_5px_10px_rgba(73,40,18,.25),inset_0_0_12px_rgba(255,255,255,.7)] transition duration-300 before:pointer-events-none before:absolute before:inset-[3%] before:rounded-[8%] before:border before:border-white/45 ${safeProgress > 0.8 ? 'animate-pulse border-[#cc593e]' : ''} ${completed ? 'scale-[1.03] opacity-100 drop-shadow-[0_0_8px_rgba(255,230,92,.85)] grayscale-0' : ''}`}
+      className={`relative flex aspect-[.82] min-w-0 flex-1 flex-col items-center rounded-[10%] border border-[#d5b46f] bg-[linear-gradient(145deg,rgba(255,253,235,.98),rgba(248,230,184,.97))] px-[8%] pt-[8%] pb-[8%] text-[#6d311f] shadow-[0_5px_10px_rgba(73,40,18,.25),inset_0_0_12px_rgba(255,255,255,.7)] transition duration-200 before:pointer-events-none before:absolute before:inset-[3%] before:rounded-[8%] before:border before:border-white/45 ${safeProgress > 0.8 ? 'border-[#cc593e]' : ''} ${completed ? 'scale-[1.01] opacity-100 drop-shadow-[0_0_6px_rgba(255,230,92,.65)] grayscale-0' : ''}`}
     >
       <strong className="max-w-full text-[clamp(.68rem,2.9vw,.95rem)] leading-none font-black tracking-[-.04em] whitespace-nowrap">
         Juice Order
@@ -251,7 +240,7 @@ function OrderTicket({
         type="button"
         onClick={handleServe}
         disabled={!canServe}
-        className="relative mt-[4%] w-full overflow-hidden rounded-full border-[clamp(1px,.4vw,2px)] border-[#34792f] bg-[#9d3f35] py-[3.5%] text-[clamp(.62rem,2.5vw,.8rem)] leading-none font-black tracking-wide text-white uppercase shadow-sm transition enabled:active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-[#8f8068]"
+        className="relative z-10 mt-[3%] min-h-9 w-full touch-manipulation overflow-hidden rounded-full border-[clamp(1px,.4vw,2px)] border-[#34792f] bg-[#9d3f35] py-[4%] text-[clamp(.68rem,2.7vw,.85rem)] leading-none font-black tracking-wide text-white uppercase shadow-sm transition enabled:active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-[#8f8068]"
         aria-label={`Serve order, ${Math.ceil((1 - safeProgress) * order.timeLimitSeconds)} seconds remaining`}
       >
         <span
@@ -280,18 +269,18 @@ function orderJuices(order: JuiceOrder) {
 
 function MergeSpark({ index }: { index: number }) {
   const style = useMemo<CSSProperties>(() => {
-    const angle = (Math.PI * 2 * index) / 8
-    const distance = index % 2 === 0 ? 42 : 32
+    const angle = (Math.PI * 2 * index) / 4
+    const distance = index % 2 === 0 ? 24 : 18
     return {
       '--spark-x': `${Math.cos(angle) * distance}px`,
       '--spark-y': `${Math.sin(angle) * distance}px`,
-      animationDelay: `${index * 18}ms`,
+      animationDelay: `${index * 12}ms`,
     } as CSSProperties
   }, [index])
 
   return (
     <span
-      className="absolute top-1/2 left-1/2 size-2 animate-[juice-merge-spark_.58s_ease-out_forwards] rounded-full bg-[#fff178] shadow-[0_0_7px_#ffb72e]"
+      className="absolute top-1/2 left-1/2 size-1.5 animate-[juice-merge-spark_.42s_ease-out_forwards] rounded-full bg-[#fff178] shadow-[0_0_4px_#ffb72e]"
       style={style}
     />
   )
