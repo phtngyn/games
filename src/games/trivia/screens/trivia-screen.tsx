@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react'
 
 import { createRounds, type TriviaQuestion } from '@/games/trivia/domain/trivia'
@@ -10,52 +10,181 @@ type GameState =
   | { name: 'playing'; questions: TriviaQuestion[] }
 
 type Level = TriviaQuestion['difficulty'] | 'mix'
+type GameConfig = { categories: string[]; level: Level }
+const CATEGORY_STORAGE_KEY = 'games:trivia:categories'
 
-const levels: { description: string; label: string; value: Level }[] = [
-  { description: 'A relaxed start.', label: 'Easy', value: 'easy' },
-  { description: 'A balanced challenge.', label: 'Medium', value: 'medium' },
-  { description: 'For the sharpest minds.', label: 'Hard', value: 'hard' },
-  { description: 'Anything can come next.', label: 'Mix', value: 'mix' },
+const levels: { label: string; value: Level }[] = [
+  { label: 'Easy', value: 'easy' },
+  { label: 'Medium', value: 'medium' },
+  { label: 'Hard', value: 'hard' },
+  { label: 'Mix', value: 'mix' },
 ]
 
 function isLevel(value: string): value is Level {
   return value === 'easy' || value === 'medium' || value === 'hard' || value === 'mix'
 }
 
-function LevelSelector({ onSelect }: { onSelect: (level: Level) => void }) {
+function loadSelectedCategories(categories: string[]) {
+  try {
+    const stored: unknown = JSON.parse(window.localStorage.getItem(CATEGORY_STORAGE_KEY) ?? 'null')
+    if (!Array.isArray(stored) || !stored.every((category) => typeof category === 'string')) {
+      return new Set(categories)
+    }
+    const available = new Set(categories)
+    return new Set(stored.filter((category) => available.has(category)))
+  } catch {
+    return new Set(categories)
+  }
+}
+
+function GameSetup({
+  categories,
+  onStart,
+}: {
+  categories: string[]
+  onStart: (config: GameConfig) => void
+}) {
   const sound = useSound()
-  const select = useCallback(
+  const [level, setLevel] = useState<Level>('mix')
+  const [selectedCategories, setSelectedCategories] = useState(() =>
+    loadSelectedCategories(categories),
+  )
+  const [categoriesOpen, setCategoriesOpen] = useState(false)
+  const allSelected = selectedCategories.size === categories.length
+  useEffect(() => {
+    try {
+      const selected = categories.filter((category) => selectedCategories.has(category))
+      window.localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(selected))
+    } catch {
+      // Selection still works when storage is unavailable.
+    }
+  }, [categories, selectedCategories])
+  const selectLevel = useCallback(
     (event: MouseEvent<HTMLButtonElement>) => {
       if (!isLevel(event.currentTarget.value)) return
-      sound.play('release')
-      onSelect(event.currentTarget.value)
+      sound.play('tick')
+      setLevel(event.currentTarget.value)
     },
-    [onSelect, sound],
+    [sound],
   )
+  const toggleCategory = useCallback(
+    (event: MouseEvent<HTMLButtonElement>) => {
+      const category = event.currentTarget.value
+      sound.play('tick')
+      setSelectedCategories((current) => {
+        const next = new Set(current)
+        if (next.has(category)) next.delete(category)
+        else next.add(category)
+        return next
+      })
+    },
+    [sound],
+  )
+  const toggleAll = useCallback(() => {
+    sound.play('tick')
+    setSelectedCategories((current) =>
+      current.size === categories.length ? new Set() : new Set(categories),
+    )
+  }, [categories, sound])
+  const toggleCategoriesOpen = useCallback(() => {
+    sound.play('release')
+    setCategoriesOpen((current) => !current)
+  }, [sound])
+  const start = useCallback(() => {
+    if (selectedCategories.size === 0) return
+    sound.play('release')
+    onStart({ categories: [...selectedCategories], level })
+  }, [level, onStart, selectedCategories, sound])
 
   return (
-    <section className="grid min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] place-items-center py-8">
-      <div className="w-full">
-        <div className="mb-10">
-          <h1 className="text-5xl leading-none font-black tracking-[-0.065em]">Trivia</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Choose your challenge.</p>
-        </div>
-        <p className="mb-2.5 text-xs font-medium text-muted-foreground">Difficulty</p>
-        <div className="grid grid-cols-2 gap-2.5" aria-label="Choose difficulty">
-          {levels.map((level) => (
-            <button
-              key={level.value}
-              type="button"
-              value={level.value}
-              onClick={select}
-              className="group flex min-h-24 flex-col justify-between rounded-xl border bg-card p-4 text-left transition-colors hover:border-foreground/30 hover:bg-muted focus-visible:ring-2 focus-visible:outline-none"
-            >
-              <span className="text-xl font-bold tracking-tight">{level.label}</span>
-              <span className="text-xs text-muted-foreground">{level.description}</span>
-            </button>
-          ))}
-        </div>
+    <section className="py-8">
+      <div className="mb-10">
+        <h1 className="text-5xl leading-none font-black tracking-[-0.065em]">Trivia</h1>
+        <p className="mt-3 text-sm text-muted-foreground">Choose your challenge.</p>
       </div>
+
+      <p className="mb-2.5 text-xs font-medium text-muted-foreground">Difficulty</p>
+      <div className="grid grid-cols-4 rounded-xl bg-muted p-1" aria-label="Choose difficulty">
+        {levels.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            value={option.value}
+            onClick={selectLevel}
+            aria-pressed={level === option.value}
+            className={`min-h-10 rounded-lg px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none ${level === option.value ? 'bg-card shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={toggleCategoriesOpen}
+        aria-expanded={categoriesOpen}
+        className="mt-4 flex min-h-14 w-full items-center justify-between rounded-xl border bg-card px-4 text-left transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:outline-none"
+      >
+        <span>
+          <span className="block text-sm font-semibold">Categories</span>
+          <span className="mt-0.5 block text-xs text-muted-foreground">
+            {allSelected
+              ? `All ${categories.length}`
+              : `${selectedCategories.size} of ${categories.length} selected`}
+          </span>
+        </span>
+        <ChevronDown
+          className={`size-4 text-muted-foreground transition-transform ${categoriesOpen ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {categoriesOpen && (
+        <div className="mt-2 rounded-xl border bg-card p-2">
+          <div className="mb-2 flex justify-end">
+            <button
+              type="button"
+              onClick={toggleAll}
+              aria-pressed={allSelected}
+              className="min-h-8 rounded-lg px-2.5 text-xs font-semibold transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:outline-none"
+            >
+              {allSelected ? 'Clear all' : 'Select all'}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5" aria-label="Choose categories">
+            {categories.map((category) => {
+              const selected = selectedCategories.has(category)
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  value={category}
+                  onClick={toggleCategory}
+                  aria-pressed={selected}
+                  className="flex min-h-10 items-center justify-between gap-2 rounded-lg bg-muted/60 px-2.5 text-left text-xs font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <span className="line-clamp-2">{category}</span>
+                  <span
+                    className={`grid size-4 shrink-0 place-items-center rounded border ${selected ? 'border-foreground bg-foreground text-background' : 'text-transparent'}`}
+                    aria-hidden="true"
+                  >
+                    <Check className="size-3" />
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={start}
+        disabled={selectedCategories.size === 0}
+        className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        Start
+        <ArrowRight className="size-4" />
+      </button>
     </section>
   )
 }
@@ -101,11 +230,11 @@ function AnswerButton({
 
 function TriviaGame({
   level,
-  onChangeLevel,
+  onChangeSettings,
   questions,
 }: {
   level: Level
-  onChangeLevel: () => void
+  onChangeSettings: () => void
   questions: TriviaQuestion[]
 }) {
   const [rounds, setRounds] = useState(() => createRounds(questions))
@@ -141,10 +270,10 @@ function TriviaGame({
     }
     setSelectedAnswer(null)
   }, [questions, roundIndex, rounds.length, sound])
-  const changeLevel = useCallback(() => {
+  const changeSettings = useCallback(() => {
     sound.play('release')
-    onChangeLevel()
-  }, [onChangeLevel, sound])
+    onChangeSettings()
+  }, [onChangeSettings, sound])
 
   if (!round) return null
 
@@ -153,9 +282,9 @@ function TriviaGame({
       <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
         <button
           type="button"
-          onClick={changeLevel}
+          onClick={changeSettings}
           className="rounded-full bg-muted px-2.5 py-1 font-semibold capitalize transition-colors hover:bg-border focus-visible:ring-2 focus-visible:outline-none"
-          aria-label="Change difficulty"
+          aria-label="Change difficulty and categories"
         >
           {level}
         </button>
@@ -204,14 +333,24 @@ function TriviaGame({
 
 export default function TriviaScreen() {
   const [state, setState] = useState<GameState>({ name: 'loading' })
-  const [level, setLevel] = useState<Level | null>(null)
-  const clearLevel = useCallback(() => setLevel(null), [])
+  const [config, setConfig] = useState<GameConfig | null>(null)
+  const clearConfig = useCallback(() => setConfig(null), [])
+  const categories = useMemo(
+    () =>
+      state.name === 'playing'
+        ? [...new Set(state.questions.map((question) => question.category))].toSorted()
+        : [],
+    [state],
+  )
   const filteredQuestions = useMemo(() => {
-    if (state.name !== 'playing' || level === null) return []
-    return level === 'mix'
-      ? state.questions
-      : state.questions.filter((question) => question.difficulty === level)
-  }, [level, state])
+    if (state.name !== 'playing' || config === null) return []
+    const selectedCategories = new Set(config.categories)
+    return state.questions.filter(
+      (question) =>
+        selectedCategories.has(question.category) &&
+        (config.level === 'mix' || question.difficulty === config.level),
+    )
+  }, [config, state])
 
   const loadGame = useCallback(() => {
     const controller = new AbortController()
@@ -251,14 +390,9 @@ export default function TriviaScreen() {
       </div>
     )
   }
-  if (level === null) return <LevelSelector onSelect={setLevel} />
+  if (config === null) return <GameSetup categories={categories} onStart={setConfig} />
   return (
-    <TriviaGame
-      key={level}
-      level={level}
-      questions={filteredQuestions}
-      onChangeLevel={clearLevel}
-    />
+    <TriviaGame level={config.level} questions={filteredQuestions} onChangeSettings={clearConfig} />
   )
 }
 
