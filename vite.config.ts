@@ -7,8 +7,6 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 
 function appPlugins(): PluginOption[] {
-  // Vite 8 plugins and Vite+ plugins are runtime-compatible but published from separate type roots.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return [
     ...react(),
     ...tailwindcss(),
@@ -45,11 +43,11 @@ function appPlugins(): PluginOption[] {
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{css,html,ico,js,json,png,svg,woff2}'],
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: '/index.html',
       },
     }),
-  ] as unknown as PluginOption[]
+  ]
 }
 
 export default defineConfig({

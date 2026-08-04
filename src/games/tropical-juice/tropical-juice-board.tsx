@@ -20,7 +20,7 @@ export function JuicePiece({ cocktail }: { cocktail: Cocktail }) {
 
   return (
     <span
-      className="pointer-events-none absolute z-[5] will-change-transform"
+      className="pointer-events-none absolute z-5 will-change-transform"
       style={pieceStyle(point, width)}
     >
       <JuiceShadow />
@@ -93,7 +93,7 @@ export function GameHud({
         />
       </div>
       <div
-        className="absolute top-[9.5%] left-1/2 z-30 flex w-[61%] -translate-x-1/2 justify-between gap-[7%] isolate"
+        className="absolute top-[9.5%] left-1/2 isolate z-30 flex w-[61%] -translate-x-1/2 justify-between gap-[7%]"
         aria-label="Current orders"
       >
         {orders.map((order) => (
@@ -186,7 +186,7 @@ export function LevelRail({ bestTier }: { bestTier: number }) {
             <img
               src={juiceImage(index)}
               alt=""
-              className={`max-h-[clamp(1.3rem,4.3dvh,2.35rem)] max-w-full object-contain drop-shadow-sm ${index <= bestTier ? 'opacity-100' : 'opacity-45 grayscale-[35%]'}`}
+              className={`max-h-[clamp(1.3rem,4.3dvh,2.35rem)] max-w-full object-contain drop-shadow-sm ${index <= bestTier ? 'opacity-100' : 'opacity-45 grayscale-35'}`}
             />
           </li>
         ))}

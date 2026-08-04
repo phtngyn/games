@@ -265,9 +265,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
         puzzle.entries.find(
           (candidate) =>
             candidate.direction === requestedDirection &&
-            candidate.cells.some(
-              (cell) => cell.row === selected.row && cell.col === selected.col,
-            ),
+            candidate.cells.some((cell) => cell.row === selected.row && cell.col === selected.col),
         ) ?? activeEntry
       if (!entry) return
       setDirection(entry.direction)
@@ -480,9 +478,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
         <button
           type="button"
           className="grid size-11 place-items-center"
-          onClick={() =>
-            selectEntry(nextClueIndex(activeEntryIndex, -1, puzzle.entries.length))
-          }
+          onClick={() => selectEntry(nextClueIndex(activeEntryIndex, -1, puzzle.entries.length))}
           aria-label="Previous clue"
         >
           <ChevronLeft />

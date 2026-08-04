@@ -109,7 +109,7 @@ export default function TropicalJuiceScreen() {
           className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted"
           aria-label="Reset game"
         >
-          <RefreshCw className="size-[1.125rem]" />
+          <RefreshCw className="size-4.5" />
         </button>
       ),
     })
@@ -252,43 +252,46 @@ export default function TropicalJuiceScreen() {
       ),
     [game.cocktails, orderSlots],
   )
-  const handleServe = useCallback((orderId: number) => {
-    const slotIndex = ordersRef.current.findIndex(({ order }) => order.id === orderId)
-    const activeSlot = ordersRef.current[slotIndex]
-    const activeOrder = activeSlot?.order
-    const matchedIds = juicesForOrder(activeOrder, gameRef.current.cocktails)
-    if (!activeOrder || slotIndex < 0 || !matchedIds) return
+  const handleServe = useCallback(
+    (orderId: number) => {
+      const slotIndex = ordersRef.current.findIndex(({ order }) => order.id === orderId)
+      const activeSlot = ordersRef.current[slotIndex]
+      const activeOrder = activeSlot?.order
+      const matchedIds = juicesForOrder(activeOrder, gameRef.current.cocktails)
+      if (!activeOrder || slotIndex < 0 || !matchedIds) return
 
-    const servedIds = new Set(matchedIds)
-    publish({
-      ...gameRef.current,
-      cocktails: gameRef.current.cocktails.filter(({ id }) => !servedIds.has(id)),
-      activeShotId:
-        gameRef.current.activeShotId !== null && servedIds.has(gameRef.current.activeShotId)
-          ? null
-          : gameRef.current.activeShotId,
-    })
-    setCoins((current) => current + activeOrder.reward)
-    setCompletedOrderId(activeOrder.id)
-    play('success', { volume: 0.42 })
+      const servedIds = new Set(matchedIds)
+      publish({
+        ...gameRef.current,
+        cocktails: gameRef.current.cocktails.filter(({ id }) => !servedIds.has(id)),
+        activeShotId:
+          gameRef.current.activeShotId !== null && servedIds.has(gameRef.current.activeShotId)
+            ? null
+            : gameRef.current.activeShotId,
+      })
+      setCoins((current) => current + activeOrder.reward)
+      setCompletedOrderId(activeOrder.id)
+      play('success', { volume: 0.42 })
 
-    resolvedOrdersRef.current += 1
-    const now = performance.now()
-    const elapsedSeconds = (now - sessionStartedAtRef.current) / 1_000
-    const replacementOrder = createOrder(
-      ++orderIdRef.current,
-      undefined,
-      orderDifficulty(elapsedSeconds, resolvedOrdersRef.current),
-    )
-    const nextOrders = ordersRef.current.with(slotIndex, timeOrder(replacementOrder, now))
-    ordersRef.current = nextOrders
-    setOrderSlots(nextOrders)
-    effectTimersRef.current.push(
-      setTimeout(() => {
-        setCompletedOrderId(null)
-      }, 460),
-    )
-  }, [publish])
+      resolvedOrdersRef.current += 1
+      const now = performance.now()
+      const elapsedSeconds = (now - sessionStartedAtRef.current) / 1_000
+      const replacementOrder = createOrder(
+        ++orderIdRef.current,
+        undefined,
+        orderDifficulty(elapsedSeconds, resolvedOrdersRef.current),
+      )
+      const nextOrders = ordersRef.current.with(slotIndex, timeOrder(replacementOrder, now))
+      ordersRef.current = nextOrders
+      setOrderSlots(nextOrders)
+      effectTimersRef.current.push(
+        setTimeout(() => {
+          setCompletedOrderId(null)
+        }, 460),
+      )
+    },
+    [publish],
+  )
   const displayedOrders = useMemo(() => orderSlots.map(({ order }) => order), [orderSlots])
   const orderProgress = new Map(
     orderSlots.map((slot) => [
@@ -357,15 +360,11 @@ export default function TropicalJuiceScreen() {
         <MergeBurst key={burst.id} burst={burst} />
       ))}
       {mergeBursts.length > 0 ? (
-        <span className="pointer-events-none absolute inset-0 z-[15] animate-[juice-merge-flash_.22s_ease-out_forwards] bg-[#fff6b8]" />
+        <span className="pointer-events-none absolute inset-0 z-15 animate-[juice-merge-flash_.22s_ease-out_forwards] bg-[#fff6b8]" />
       ) : null}
 
       {game.ready ? (
-        <Launcher
-          tier={game.currentTier}
-          dragging={dragging}
-          style={launcherStyle}
-        />
+        <Launcher tier={game.currentTier} dragging={dragging} style={launcherStyle} />
       ) : null}
 
       {game.gameOver ? (

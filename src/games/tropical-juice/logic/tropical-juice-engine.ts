@@ -241,8 +241,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
   if (activeShotId !== null) {
     activeShotTime += dt
     const timedRelease =
-      game.rules.releaseShotAfter !== null &&
-      activeShotTime >= game.rules.releaseShotAfter
+      game.rules.releaseShotAfter !== null && activeShotTime >= game.rules.releaseShotAfter
     if (!active || active.settled || timedRelease) {
       activeShotId = null
       readyIn = READY_DELAY
@@ -267,8 +266,7 @@ function physicsStep(game: CocktailMerger, dt: number, random: Random): Cocktail
         game.rules.overflowY !== null &&
         cocktail.y - cocktail.radius < game.rules.overflowY,
     )
-  const gameOver =
-    game.gameOver || overflow || cocktails.length > game.rules.maxCocktails
+  const gameOver = game.gameOver || overflow || cocktails.length > game.rules.maxCocktails
 
   return {
     ...game,

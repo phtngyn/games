@@ -91,7 +91,12 @@ describe('cocktail merger', () => {
   })
 
   it('can release the launcher on a timer while the previous shot keeps moving', () => {
-    let game = shoot(aim(createGame(() => 0, { releaseShotAfter: 0.25 }), 180))
+    let game = shoot(
+      aim(
+        createGame(() => 0, { releaseShotAfter: 0.25 }),
+        180,
+      ),
+    )
     for (let index = 0; index < 40; index += 1) game = step(game, 1 / 60, () => 0)
 
     expect(game.ready).toBe(true)

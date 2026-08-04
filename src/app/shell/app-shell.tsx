@@ -23,11 +23,7 @@ function SoundToggle() {
       className="grid size-11 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:outline-none"
       aria-label={sound.enabled ? 'Mute sounds' : 'Enable sounds'}
     >
-      {sound.enabled ? (
-        <Volume2 className="size-4.5" />
-      ) : (
-        <VolumeX className="size-4.5" />
-      )}
+      {sound.enabled ? <Volume2 className="size-4.5" /> : <VolumeX className="size-4.5" />}
     </button>
   )
 }
