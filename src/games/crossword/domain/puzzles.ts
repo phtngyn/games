@@ -20,7 +20,7 @@ export async function getPuzzle(
   levelId: LevelId,
   signal?: AbortSignal,
 ): Promise<Puzzle> {
-  const words = await readJson('/dictionary.json', signal)
+  const words = await readJson('/vn_dictionary.json', signal)
   if (!Array.isArray(words) || !words.every(isWord)) throw new Error('The dictionary is invalid')
   return generatePuzzle(words, levelById(levelId).answerCount, seed)
 }
