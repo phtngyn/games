@@ -100,7 +100,7 @@ function restoreProgress(): SavedProgress | null {
     const value: unknown = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? 'null')
     if (!value || typeof value !== 'object' || !('ids' in value) || !Array.isArray(value.ids) || !value.ids.every((id) => typeof id === 'number')) return null
     if (!('index' in value) || typeof value.index !== 'number' || !('score' in value) || typeof value.score !== 'number') return null
-    return value as SavedProgress
+    return { ids: value.ids, index: value.index, score: value.score }
   } catch {
     return null
   }
@@ -120,14 +120,19 @@ export default function LebenInDeutschlandScreen() {
     const controller = new AbortController()
     void fetch('/games/trivia/leben-in-deutschland-catalog.json', { signal: controller.signal })
       .then(async (response) => { if (!response.ok) throw new Error(); return parseQuestions(await response.json()) })
-      .then((questions) => setState({ name: 'ready', questions }))
+      .then((questions) =>
+        setState({
+          name: 'ready',
+          questions: questions.filter((question) => question.correct_answer),
+        }),
+      )
       .catch(() => setState({ name: 'error', message: 'Could not load the questions.' }))
     return () => controller.abort()
   }, [])
   useEffect(load, [load])
   if (state.name === 'loading') return <div className="grid min-h-[70dvh] place-items-center text-sm text-muted-foreground">Loading questions…</div>
   if (state.name === 'error') return <div className="grid min-h-[70dvh] place-items-center text-sm">{state.message}</div>
-  return <Game questions={state.questions.filter((question) => question.correct_answer)} />
+  return <Game questions={state.questions} />
 }
 
 function parseQuestions(value: unknown): Question[] {

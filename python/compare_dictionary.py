@@ -111,7 +111,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dictionary",
         type=Path,
-        default=REPOSITORY_DIR / "public" / "vn_dictionary.json",
+        default=REPOSITORY_DIR / "public" / "dictionary.json",
     )
     parser.add_argument(
         "--output-dir",

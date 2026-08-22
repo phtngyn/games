@@ -14,12 +14,24 @@ are intentionally absent until they are validated separately against the interac
 catalog. Question images are embedded as base64 data URIs only when needed; general
 questions omit the optional `bundesland` field.
 
-The deployed crossword dictionary is `public/vn_dictionary.json`, generated from the scanned
-Vietnamese dictionary PDF with Vietnamese Tesseract OCR.
+The deployed crossword dictionary is generated from Vietnamese Wiktextract records and ranked
+with `wordfreq`.
 
 ```sh
-python ocr_vn_dictionary.py
+uv sync
+uv run build_crossword_dictionary.py \
+  --output ../public/dictionary.json \
+  --report output/deployed-dictionary.report.json
 ```
 
-The OCR script crops each page into two columns, runs Vietnamese Tesseract, and emits the same
-`word`/`clue` shape consumed by the crossword game.
+The build:
+
+- keeps Vietnamese entries with Zipf frequency 5 or greater;
+- accepts crossword answers containing letters, spaces, and hyphens;
+- keeps normalized answers between 4 and 12 letters and at most three words;
+- removes unsupported parts of speech and obsolete or dialect entries;
+- consolidates duplicate spellings and chooses the strongest usable clue;
+- emits frequency, clue-quality, and tier metadata for runtime puzzle ranking.
+
+`raw-wiktextract-data.jsonl` and generated reports are local build inputs/outputs and are ignored by
+Git. The generated `public/dictionary.json` is the deployed artifact.
