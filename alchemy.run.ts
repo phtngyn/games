@@ -9,9 +9,16 @@ export default Alchemy.Stack(
     state: Cloudflare.state(),
   },
   Effect.gen(function* () {
+    const learning = yield* Cloudflare.D1.Database('Learning', {
+      migrations: './migrations',
+      primaryLocationHint: 'weur',
+    })
     const website = yield* Cloudflare.Website.Vite('Website', {
+      main: './src/worker.ts',
+      env: { LEARNING_DB: learning },
       assets: {
         notFoundHandling: 'single-page-application',
+        runWorkerFirst: ['/api/*'],
       },
       domain: 'games.phtngyn.dev',
     })

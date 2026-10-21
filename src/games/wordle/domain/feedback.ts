@@ -1,7 +1,7 @@
 export type WordleOutcome = 'invalid' | 'lost' | 'won'
 
 export function soundForKey(key: string) {
-  return key === 'ENTER' ? ('release' as const) : ('tick' as const)
+  return key === 'ENTER' ? ('navigate' as const) : ('type' as const)
 }
 
 export function soundForOutcome(outcome: WordleOutcome) {

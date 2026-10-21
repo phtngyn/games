@@ -62,7 +62,7 @@ function GameSetup({
   const selectLevel = useCallback(
     (event: MouseEvent<HTMLButtonElement>) => {
       if (!isLevel(event.currentTarget.value)) return
-      sound.play('tick')
+      sound.play('select')
       setLevel(event.currentTarget.value)
     },
     [sound],
@@ -70,7 +70,7 @@ function GameSetup({
   const toggleCategory = useCallback(
     (event: MouseEvent<HTMLButtonElement>) => {
       const category = event.currentTarget.value
-      sound.play('tick')
+      sound.play('select')
       setSelectedCategories((current) => {
         const next = new Set(current)
         if (next.has(category)) next.delete(category)
@@ -81,18 +81,18 @@ function GameSetup({
     [sound],
   )
   const toggleAll = useCallback(() => {
-    sound.play('tick')
+    sound.play('select')
     setSelectedCategories((current) =>
       current.size === categories.length ? new Set() : new Set(categories),
     )
   }, [categories, sound])
   const toggleCategoriesOpen = useCallback(() => {
-    sound.play('release')
+    sound.play('navigate')
     setCategoriesOpen((current) => !current)
   }, [sound])
   const start = useCallback(() => {
     if (selectedCategories.size === 0) return
-    sound.play('release')
+    sound.play('navigate')
     onStart({ categories: [...selectedCategories], level })
   }, [level, onStart, selectedCategories, sound])
 
@@ -261,7 +261,7 @@ function TriviaGame({
   )
 
   const next = useCallback(() => {
-    sound.play('release')
+    sound.play('navigate')
     if (roundIndex >= rounds.length - 1) {
       setRounds(createRounds(questions))
       setRoundIndex(0)
@@ -271,7 +271,7 @@ function TriviaGame({
     setSelectedAnswer(null)
   }, [questions, roundIndex, rounds.length, sound])
   const changeSettings = useCallback(() => {
-    sound.play('release')
+    sound.play('navigate')
     onChangeSettings()
   }, [onChangeSettings, sound])
 

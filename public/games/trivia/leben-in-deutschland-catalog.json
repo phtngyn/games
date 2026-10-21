@@ -74,7 +74,7 @@
       "Arbeit",
       "Wohnung"
     ],
-    "correct_answer": "Glaubens- und Gewissensfreiheit."
+    "correct_answer": "Glaubens- und Gewissensfreiheit"
   },
   {
     "id": 8,
@@ -410,7 +410,7 @@
       "Senator / Senatorin",
       "Ministerpräsident / Ministerpräsidentin"
     ],
-    "correct_answer": "Ministerpräsident/ Ministerpräsidentin"
+    "correct_answer": "Ministerpräsident / Ministerpräsidentin"
   },
   {
     "id": 38,
@@ -443,7 +443,7 @@
       "Freude schöner Götterfunken …",
       "Deutschland einig Vaterland …"
     ],
-    "correct_answer": "Einigkeit und Recht und Freiheit ..."
+    "correct_answer": "Einigkeit und Recht und Freiheit …"
   },
   {
     "id": 41,
@@ -636,7 +636,7 @@
       "ein ehemaliger Bundeskanzler/eine ehemalige Bundeskanzlerin",
       "ein Abgeordneter/eine Abgeordnete der stärksten Fraktion"
     ],
-    "correct_answer": "ein Abgeordneter / eine Abgeordnete der stärksten Fraktion"
+    "correct_answer": "ein Abgeordneter/eine Abgeordnete der stärksten Fraktion"
   },
   {
     "id": 58,
@@ -800,12 +800,12 @@
   },
   {
     "id": 72,
-    "question": "Wie heißt der jetzige Bundeskanzler/die jetzige Bundeskanzlerin von Deutschland?",
+    "question": "Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler von Deutschland?",
     "answers": [
       "Gerhard Schröder",
       "Angela Merkel",
-      "Franziska Giffey",
-      "Olaf Scholz"
+      "Ursula von der Leyen",
+      "Friedrich Merz"
     ],
     "correct_answer": "Friedrich Merz"
   },
@@ -813,10 +813,10 @@
     "id": 73,
     "question": "Die beiden größten Fraktionen im Deutschen Bundestag heißen zurzeit …",
     "answers": [
-      "CDU/CSU und SPD.",
+      "CDU/CSU und AfD.",
       "Die Linke und Bündnis 90/Die Grünen.",
-      "FDP und SPD.",
-      "Die Linke und FDP."
+      "Bündnis 90/Die Grünen und SPD.",
+      "Die Linke und CDU/CSU."
     ],
     "correct_answer": "CDU/CSU und AfD."
   },
@@ -917,7 +917,7 @@
       "der Bundesratspräsident/die Bundesratspräsidentin",
       "der Bundeskanzler/die Bundeskanzlerin"
     ],
-    "correct_answer": "der Bundeskanzler / die Bundeskanzlerin"
+    "correct_answer": "der Bundeskanzler/die Bundeskanzlerin"
   },
   {
     "id": 83,
@@ -1302,7 +1302,7 @@
       "5 %",
       "6 %"
     ],
-    "correct_answer": "5%"
+    "correct_answer": "5 %"
   },
   {
     "id": 118,
@@ -1346,7 +1346,7 @@
       "Basiswert.",
       "Richtlinie."
     ],
-    "correct_answer": "5%-Hürde."
+    "correct_answer": "5 %-Hürde."
   },
   {
     "id": 122,
@@ -2083,8 +2083,13 @@
   },
   {
     "id": 187,
-    "question": "Welcher deutsche Staat hatte eine schwarz-rot-goldene Flagge mit Hammer, Zirkel und Ährenkranz? ☐ Preußen ☐ Bundesrepublik Deutschland ☐ „Drittes Reich“ ☐ DDR",
-    "answers": [],
+    "question": "Welcher deutsche Staat hatte eine schwarz-rot-goldene Flagge mit Hammer, Zirkel und Ährenkranz?",
+    "answers": [
+      "Preußen",
+      "Bundesrepublik Deutschland",
+      "„Drittes Reich“",
+      "DDR"
+    ],
     "images": [
       {
         "url": "https://www.gesetze-im-internet.de/normengrafiken/bgbl1_2013/j0585-1_0010.jpg",
@@ -2409,15 +2414,20 @@
   },
   {
     "id": 216,
-    "question": "Welches Symbol ist im Plenarsaal des Deutschen Bundestages zu sehen? ☐ der Bundesadler ☐ die Fahne der Stadt Berlin ☐ der Reichsadler ☐ die Reichskrone",
-    "answers": [],
+    "question": "Welches Symbol ist im Plenarsaal des Deutschen Bundestages zu sehen?",
+    "answers": [
+      "der Bundesadler",
+      "die Fahne der Stadt Berlin",
+      "der Reichsadler",
+      "die Reichskrone"
+    ],
     "images": [
       {
         "url": "https://www.gesetze-im-internet.de/normengrafiken/bgbl1_2013/j0585-1_0020.jpg",
         "data_uri": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCACHAKkDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJvkey1BSpCukgZST7/wCNd1pWofakM68b2JIx0Peub1mz+0NDIhETK2GYqcf5zV7w8zKCjShwwDDaCMHvQB09wzzWksWM5HH1HNMsJWNkseT8hwPp1qeIfLyKitY/LuJI/wAqAHXBYsjj+Eg1z/iCNim9gWBUrx/n2rq2jUpjH61nahZCaMqGVGPRmzj8aAONaVxaukUbB9uQwJBJx69qNVikvbOzcqS6gggvjqPXB9K3jaEOqHySShb5Txx26Vbs9Lkvbn7Gqwhx0LNhaAMyIvFb2aFcCWIqxz0IWug0GZxdwkIchJwOCeMxn+lJdaLOlvPA3k77VC7gNkEY7ccnmqulaTdXdou4iKDGQxXlsgZwP0oA6myuZFgAVUPmu2wHq/3jx69KzJpSunX6AjLIQyjOVGSP60n/AAjpKh53TzkH7pkwcDtnuKhn0CYktNMEuTz8p3KR2zQBg3kjGeZySCZJDj6t/wDXrn9dtHl1GFNrFQirw6jqfQ100OmXBvpo5EjDRKZH3NjjPbPWrF1oLFRqckCNHuAVhJzx04zQBgPdF9VaNpJFtwqoOOC2T+PSoVtgt+ibjllAAHOOa2DYKR5rRffwTlueTgcVYg0dorpJWESKB2YE5IoAtLv8tEJ6H+X/AOutFJWCqo7VAIcMM84FPm/dwu/ovFAGdasbrXpro8iMEL/If1rTnuCFJz+tVdOg8u3Ld3P6UzU5vs1pLLjOxCQPU0AcR4o1Bbu4itAT5cbFmZTncff0xjFZ/wC8/uH8qkNnNNfp5kQRSx3MG69zW75KUAMvJHlPlMiFJQc5bHI6joe3P4VS0vWlg1Ly3hMcZdhjf931zxz0NNvbpm3eXkMG3L6nH+I4rElib7ebhBKj8OpAPB/zigD2GIDaD2pJE2XKSdjwazfDN415odrI/wB8Jsb6jj/CtmRd8XuKAJlTAqtcqfLIx2q5GQyrnuKZdRrsBOQB6UAc7AyC9gY+pQ/jWrpEyweJraT++oHX/ZxWJNbwwXhUyygiTqX5HNai6dHFdwsdRuFYNjeW5TnH/wBegDprlAdbvEcF1ltSGHsQPT6VXsyjRIFHyooAx0444ol04w3sUb6pcSq6FjM7DJAB+XPocfrVfTpQ0SYIAUYAC4B98duBwOw+tAGq7GQLuOcLgVFN8+NxzhcCnq43HmmSsMdQABk5oAoyRoYL6UD52gSMn2L03V2S28K20PBLsGPT0JokV3humWTbGJUUpwfMOM9eoI7j2qtrem3AFvBPrbzKx+VSiLs6DHA96AMzUiq2sManaQUXPrhc/wBaLE7yx+92qrqVqY5kWS/eU/MQQAPbPH0q/pNoEiXExYsS3IHSgDRWPPNVdQUrAqd3bp9P8itYIFWqUkZmvkBGRGMn/P5UAKkAiiVOOBg1zniq+hs7RYpGIMpzhRyQK6uTAFeP+LtUfUtbuFSQIluxjj4+9jr+ufzoAsWk0ar5y+Y5b5SCvCtn/Gr2T6n9KwbW4KtFCDkRDJP+1/kk/jWx58Ho9AAYSB82AR1IFZU1wt1drbQBiuRnYMs/OMKO9W72V5wYkOEBwxHf2rGubd1QMm0FcqWPYHv+dAHf+F54F0pXjLDkqyKAAGBwefyrabUNnSMke7Zrz3wLfOs09jJjBHmJx3HB/TH5V3LfMO5oA1ZJ5IWVUClSMgkUx57xgPKMPv5gP6YpiES2MTnqh2n+X+FPj/D8qAIJba9nkjk+2JFg/OsUeA4x7knOe9WLS2nii2TXsszbmO4u2QD0HWp0V3GVKgDrlgKkCOOskY/En+lAFnSI/sxsYDcvPIjPl5eWIPr+ZrO0ucxF4p2YbC3J7/Mef/rn2q1HGBdB3lXYU2naDu/DNc/4Sl2wT6bPHJvs5nAmMRKSjdjhifbp2oA7lbV3iBUfe5ztNUNQlFrvUMCygZH1HpUsc1oqRh4QzCRnY7B8wOcD9R+VUrpraJZLlyqwxF5SPKzhck9B14oAZYyCTTpWk2qXvcnP90KFBPr06+1V3troaheSyX8kqSTM0ak4EYyeB+lY/h1WvrDUbuNzGLi4YRxyhgAo/ixyRnJ447cVuyLcg/uvs7jIAzIVOO55FAFC7s7mTaUnjYhhkyRq3y9wOKkSe8hIUWluEHAKSngfTb/WrYSdgQyJ/wABkU1CxGD0oAU6jImcxKfzFNkvltZcyKxaQbjtI4qNFDzqO2cnBqleyCS8kweF+Ucen+TQBdkv4ZUIWV0Yj+JM4/I15dqTW8OpTNGweESMrkHJGDjcM9e/FdfrF7/Z+l3FzwWRflHqx4H615nDPPMkcUrsYt5ZQW4Hrj64FAHVrGJ4kPyuv8L1P9mT/a/76FZumSyWzcjdEx+Za3vtVr6H8qAMuU2trFlMbWyyqo5YnngVkSaXqWpvuMLRxdlIxXR6dq2mQyhH01GDSMPMIyyD09wDkfStVNatriRFt4T5ZjDFlcHknAAHf3NAHK6bok2lXsN6cgxHJx3HQ/oa7iKVZUJH6npWXPdNKq7Ii+/O1cY6cHJ6VXksHu0EjudqHgn/AFa9sc/e6YoA6rTiXSaL+FxuQ9j/AJ4rDk8baVDwv2iQ+ip/n0P5VLpaXNtcwMC6iIcRNlVK+w7VHqFp/Z8ct4I4oYFG5yqrkc+/1oA6S3uIZJ2ijmSRtu7Cnt/k1byB1IH1rzg6yFHnIbhtqCTcARlc9R0yM8Ufb5t4QWrZVwhLMDjgnPU8AHGfegD0NrmBOXniA68sPrTNNhSGB1jYurTPJ1zgsxJH5mvN2vpxHnyIE+Q/IzhTn7u3p1I6e1dd4fu5ZdPfzGZmWQjMZJB6H+tAHRPcQxMqySorN0BIGakPsa4PXLG9vNTjmS2uSltzH5XSQhh8p4/yM11FtPJ5EbSLIjsMsFzgc0ALpmYUufOYLJJdSybWbnBY4P4gVfBB6EH6Vws98ZYri5mIe7Eg8qJTnKg8ZyO2TVZL+VMJ9kcHLJlHABwvUHI4xwDQB300ixxszEKAOpOBUO1mQFSrfRq4dteLxHc1ysZUSEHcQFOApPBwOPzq9Y3T6hLJDasGlQbmRlAKgkdeRigDqo90CSzOpyq8D1P+cVjAtjLdatXa3C2CQIzoQ25n3ZJHoM/hXO3VjcT3DT+c8eMbmTO5sdNwGOKAItfs5dXt1toXwFbew9ew/rXJTeH9RsXEqQs4X05rq7S+kt9WliYBgAnzjkEntn6AV08OpWjKGwZf75jC4UYB6kjsegyTg0AcBpkqXQ2gbZV4eM9q1fsS/wDPZvzX/CtjULnw3qFwUhtjdyQHdM6yeUIl9dxwOuB+dc1/bFv6y/8AfP8A9egCuthdrbti0uMiEAYibqRk9uvNXRp84UKbWbaZUXHlN90Ee3SqJ0uwit1SO5tdxJ3n7Vwc+2KsHTtNW3SGO6hMYB3gXBOeevTH696ANaG3ukaH93Oq4JYbWA5PU10EqT2tvp0EYDbndnZhwMAc/rxXMKkENyoBxGqhf9ZvIxxWxf6tOmh+W1qyRRklJZDhumMY9KAJ4NdsY9SjtPKdy7EPOTnHGR2/wxxW1GLLVknjDJcQodrR7eD9c9f5V5tp7eTYTamzjc42o3p/E5/MgfhWuJIrLSlm3qq3BBMucfu8hRz6Yz+dACeINFm02Yy7p5EunIghtYyPIxz2xmqcWkapcvvh0Ccjf5i+bjA4xj5s/L3x610/9sPZajp1k9yUi3qgXON524x9Pwx71fbxWq3ckKxq5EW+NE5dyGw3HpigDlYPCOusgRdLs4k2smHlBO1jkjgf/qrqtE0XUbS1kW/SMys+QYZDjGABnn2q7omuC8ubi2uNySCUiIyDaHGM4XpnHStLV72XTtOkube0kupFwBHGpY8nGcDk460AYWo3i6deWNtMAJLyQxxfN34/LrV5tOmfJKNnHG2T/wCvWE/jLeym50wiRDlfMtHyp9srWxoHiKfVr5oH06aOHyywmMLouQemWHPX9KAOQn8J+IDkyWFnOMKvEvOFOVHI6fzqlLo+q2rbpPD8ow5cmJgQSe3GOB1A7V6vfXtvp1s09wwVB27n2ArnI/EdzaaW8uorEtxuCJn5VZyT8uR6dPfFAHAW1u9zeQ2GL23nlAiVriMld/Xe2c/kOK77R/D66Za+dOsS3wTE1yo+WUDnJ9vyNR6r4hkVrCS1jcCSRg2F3YAGPmHXqe1Z11etLrUlpKZsXMSs6/MoORg4PqMn07UAamrazptnaxSSsJ1mOAsJBPTOe3TH1qB7rydRsREBOkk6x+aeSoPG0nvnP+NcoyvdG40sFlnjyVOCAZF5yDjnpjr3NXvCmoS2oImtjM8Mmfs6MM5Azx9Mj64oAb4h067ELi3jJdL5XRIcq0gPuPQjPPpWDPZrqSWdrZpcyHc6XAmOxmYFScBRjqWx1wDWvq0lzqNxNm7ligeRX8uMFJMgYxkkDA9KalrcWm0Weo3Y8wqZGllQsAODjc2MHnpzQAyWdNMedEsYXk3gSSMpBUcqwI4Y424p/wBth/6afr/8TUP9mXkc7xpqeoNDKfm/eoxxz33cHNL/AMI/e/8AQU1D/vv/AOvQBXW30pYt+F6qSz5KgcZ7/r7099Q0m2iiMVtC3mqcSlCwyTgEntzWS1+Le5kha1zvB2xF+Ccncueo9QDz+lCaDqlrbzXMduzWcRGZMAmMtwBtP3gT2GemaAOm8Na9pt/eDTZoIVu2+aOUqMM4HAByT079/rV7xXIYdN2AYY7lcMo4yD61580TwXk1wk8dsSckFjI6dDuBGSOfXH611Ok6vH4jtBpV5cSiZMCG+mTrngKwGc/73P6UAQq1rP4WskWANIwbomfmH9e/Jq1NdW974cs1EKtJjYPl3Ybtj3Pb61mWtpJBJd6PKyeZHIXidG8xMj0PAYdjU2mm3nM9pdOqRynbKXbIgkyBlj0Cljweg6UAaVxqyXWlwXIiTzI12SSYB2MOhz2GRyfr6VoSXkU2k/bbayzeRuPOeJMsg5w3HVcjr0xyO1YMsGp6PfS2k1q80vAKhdyzDgBjjhcD8/rW5p/hM3jBbXUFcKivLaJIC4zyVB/uHPbigCleapHqirK1wkbEj5icIWA6qw4DdOuD7GtLTfEut2JVJ4ZLuHHG4ZI54+cZz+VZF/faWty0GpaKLK5A274JGhkwOCDnKuOTydvH0qTw5bW7atAtrqdyitIA0QiKh8diYyUxgc5680Aelm/ZdONy8LeYIt5iBGc4zt+vase58RXlxocd/p1r8zOQyyjlVGeQO/IH+NZmq3OvxahcfZ9WgsLJVUpJPsCBumMlCc96i1ZDrFnFHp+rrNcRDNwkJkRHBxk5GAeQePfpQBj3N/c3FzuvrovOSfLXIdhxwVQZ/XOPanx3bXzhWiE8EKnMYAdIgMMST03f41hRy2ETCIK0xfgK5CK5PAyiZJP1966bSodV1Eb1VrO1VSWmciFYwOM4PTj+8W7cCgCG31CPUryGSxAMAG2MDnavcnHToRg9c5HSra6gbjxDkAEMwjTnGQp+Y+hAIwcHINP1ifRrktp1iGE1zgG6hITkMvKZ5I9WPpxms260670eymisriOe+YLgsQgMedp44HPHPHOe9AEkd8JfEssoXMUkyonOA2OuM8HucA59jVHQpv8Aip7hovli88qMDjhcf55/CoBKdGtGv7mGS32ny0Qj5izA/M2OGxyBx6VreD9GFpZpql5JGUlJKIjgtIc85I6D680AdI2j2VwTfXcOV5RV6CQnHP4Y49zWDLYaRNcSRoBK0aAtFHISUXHHQ9/1/GrfiLxF5dq4EqpKV2xLwAvsM4H5kVzWlLNqW+zs7GCKWQOS9wFEkn124BA7Duee2aALJ8PwXUTPapv+TcELgN14BHPbFZv9nr/fb/v0/wDhU+o2b6Tpz2U14GDHN4ofLMWYHBxwOecgnGfSoPslt62n/guk/wAKAM4Rs8LSWunO0ZJCveyFgvuEGP13Vait5J7Noru7Mgkbd5MKBFPtgDr71ZnaztI9t9eiaYfeht/m598H+ZFNhubiTFvZ20dgjZO6T5pSO5x6fXP1oAkhsIINNZVtxaxc4Lgl8/z7d8Uuh6PFuPksyBhhpj95vVV9BTRaSWt6rSs0oBDLOz/oq+v6Vt6fPYhsyWyRyFiRMnXn19fyoAwb+1utJ1BJYlkkZWzC6gO69cjHTacjIrWsNAuPEZ+0m4tNO1dmzDZs3+sjAGQATg854OffFdMVi8oShldezjpXHeIbW+S9a7jjSWNn8yTdwMgYzkcg+45470AasMg8EN9gvIFlLsrvNK20njbhcfdxgckEEd6zrqzgmcT6XqCWePmSC7UeWjE/wSLwpznkHv71HH4zOoWSWGtxx3sI7XoCygdMI4AB7HnB69apnTbVpN9hez6e7kOIpPmjA4z049PWgDQu9V8SRQ+VqNq95bhflaRFulCn0fh//HjVrwjNby60uzSYYXjTDOodCq4OPlIxz9e9c6tvqsWfK+z3KluDBL5bMP7xKkD9K6nweNRGoSyXIlVUQrh5AwY8cj5QcdepNAG94rltI9Bk+2rI0JZQ/lyBT7ck44/rXFWfiHS9Nmkm0+zJmZQrGWbdhR04VTxn+ddh4puHh0N3giMjKykr5QfI78EjNcH9v1Od2RLS6U7d52QJGCvbnB59qANzVhPDa21/plpsWZd8wWMBy5A2kBunf8+lVYre/v5R/amqw2sSMG/eSGeUjuUQcKe3C1emSa/8NWtqfLW5jYMsckhYs3PDEY6g1zn2KeKTyb2/NqFAWSK3TZsYgEfMOoxg8+9AG/c6poXh0Mml27TagwIN9ekSStk9VUHAOSeWx071JpOj3s8ja5rNwNO02Ny7y3XMkrZBU9PnPTGMAfwism2v9K8P82thGbrAXfeN19CI1yWPft2qpJqer+J9RSX7RNIFLILhwMxZGOEHCDHpzz1oA2dT1hdT1b7PBGViY7VilVS7AgHe+eM+iduprSm0qS2RrjTDsyMyWzfdYe3oaXQ9Fj0+MALunYDeASQT6jPQ1Z1FrOEZv596gj9wkhTnPGWBz+HegDmy8d/M8csUcm3pDIMMMdc54PT/AOtVOCygs7ljYT3NjLk5BZhn2A44rTuZILpRDFakMG+URybCnoQe/wCOT9aq3UF7p6IfNt7yFusMrBH9TjPB/LPtQBzk1hPNO63mnrKQT+/tpNjeuSOR+gNan9uXH/QQ1v8A79p/hSwXNg8rLHcS2Ux6xXBwvPoScfmR9K0Ps0v/AD8Wv/fYoAo2+n/ZrpkiULGo3rIyZYn0B6CtETW8swm3uXxtZQxA/wCBCsWHWI78OqSmORsgp/EPp61jTWepabM1zbyvIp5Z15P/AAIUAbFx4kNtqDwXNrL9nz8pcfMPp6itO1nt74b7K5Ru5TPI/DqK52HX7a6jEOp2ysv95RkfXHUfhUn9hWt2fO0m/AYchS3T8RyPxFAHVW93c2cm5S8RPdeh/oa1YdXhlG26tEkB6tEdh/LofyrgTqHiDSBi5j+0Qj+JxvH/AH0P61t6DqSa9K0aWhgdBln3fIB3+lAHQXOgeH9WDy/aJbdz8paSP7uQccjIrnL7whdabPLHY3nmQxAf6snEjcEZB464/KtproW9yQWDWtuhl2lcb8YHPuzFR9D7VTtPEs+9I7m3BklLYIfHOSckH1oAwhba3DKiSwRvJIuC+zAiA9MYHbPSuu8Im6/ezywtEu3YqM7N06nn8KSHxHp8qo0iSxCRvLG+I8tx8vGfWtnTr+xvFP2OaKTYBu2MDj64oAb4iuZ4dJM0KMMMG+QjOBweoP8AKuGn1nVpJFttlyXcb0BkwCvXBwo5/wDrV6RIiyKQwBX0NZk8un2xJmlhTYcNuIGKAON0t9RuLqG6S38pTJ/y1DOyY6kZPcGtbXdEuLy5W4s7mSOVlXzhuIDAduP84rSOu6XGQI5kkZ+UEY3FgOCRjrjB/Kp7DUIdUjkmt9wiVtuWUqScZ6HnFAGNY+CNJijSS61BHMwEqRKpZ4+uenOeMY9q1Bd6PZBltIZJn/iZiIwfyyT+lVNQlkh81UbaYCJ0b/ZJw35NtP8AwI1j6pBeRW8mrWgAk2bbmLGAf9pR25/LkelAGpd+IjzCHEAYHasSkBz6buT+ZxXKnxHdRXsDNa740IL27RgnIIO7nPboeKom9u7+2cRxySwB9zGQ/KCTk8ck9+/QU10tHsY4g90bhjl44FCxlTyMDGc49fWgC9eS3AZ1EbsFBJQAlsPjO7+EDp0B/DNSrqM9/qUUslpFAiYgdYZCfM6kEAk5I55HSqVvN9lCLbytcHY26Fk3uo44yvTGB37dKrQW80Ci4+y3K2xUk3MBy2SP73QehH4GgDrdSka8twGggnVDgg5LKfZh6dxVH+wY/wC+P++f/r1R0fVcWkiNMfIhwFDjGB7nOPwq1/blp/z9H9f8KAMK70R97Panoc7GPI+hqO01i9tCFf8AeoOzHkfQ0UUAaSDS9aba8TRXB7qMH9OD+NV5/DN3C2+zmEm3kc7GH9P1oooAXT9W1mK8jtC4lJYLiUgkfj1rtmgFlbtBAqiWXDzMowTxkD+p/D0oooAranLcxsun27hWgIeQsMgy46e4AP5kn0qibuRXdLi1jl2jdJKh+Y+qgHgfnRRQAxZtJZ4VMM0DMPMhUHAx3JwfY102gG3iSU20rSh3y7uDknHv9aKKAN/zX2E4X8hXK6lZWz6hPdST7JXXY4WMZwR649KKKAM15dIgaINdTS7R5cJIbBJ52kdhyK2NAnSZpoYbVoEi+VtzA5b2wenFFFAFjVEeDZeW2PNhO7DdGXuD+FUpi6zxXMHzWs6h9j9weCpx9CM/jRRQByvieyXS3ge2hRoXBYE/L16ZA69/1rDt7XUtSGyLAj7gMFUfgKKKANXT9KbS7gXLyCUqMSRqMKyHhhk+3tUWra1FPcyGzthFE8aIYgTsG05BAPP1/H1oooAxJZZ5/v8A3R0VcBR9AKk8o+ooooA//9k="
       }
     ],
-    "correct_answer": "der Bundesadler."
+    "correct_answer": "der Bundesadler"
   },
   {
     "id": 217,
@@ -2450,7 +2460,7 @@
       "1971.",
       "1990."
     ],
-    "correct_answer": "1990"
+    "correct_answer": "1990."
   },
   {
     "id": 220,
@@ -2520,8 +2530,13 @@
   },
   {
     "id": 226,
-    "question": "Welche ist die Flagge der Europäischen Union? ① ② ③ ④ ☐ 1 ☐ 2 ☐ 3 ☐ 4",
-    "answers": [],
+    "question": "Welche ist die Flagge der Europäischen Union? ① ② ③ ④",
+    "answers": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "images": [
       {
         "url": "https://www.gesetze-im-internet.de/normengrafiken/bgbl1_2013/j0585-1_0030.jpg",
@@ -2689,7 +2704,7 @@
       "durch die „Pariser Verträge“",
       "durch die „Londoner Verträge“"
     ],
-    "correct_answer": "durch die \"Römischen Verträge\""
+    "correct_answer": "durch die „Römischen Verträge“"
   },
   {
     "id": 240,
@@ -2942,7 +2957,7 @@
       "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden.",
       "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
     ],
-    "correct_answer": "Niemand darf z.B. wegen einer Behinderung benachteiligt werden."
+    "correct_answer": "Niemand darf z. B. wegen einer Behinderung benachteiligt werden."
   },
   {
     "id": 263,
@@ -3151,7 +3166,7 @@
       "Versammlungsfreiheit",
       "Freizügigkeit"
     ],
-    "correct_answer": "Gleichbehandlung."
+    "correct_answer": "Gleichbehandlung"
   },
   {
     "id": 282,
@@ -3162,7 +3177,7 @@
       "Bibliotheksaufsicht",
       "Lehrer/Lehrerin"
     ],
-    "correct_answer": "Wahlhelfer / Wahlhelferin"
+    "correct_answer": "Wahlhelfer/Wahlhelferin"
   },
   {
     "id": 283,
@@ -3349,7 +3364,7 @@
       "Zeitarbeiter / Zeitarbeiterinnen",
       "Schichtarbeiter / Schichtarbeiterinnen"
     ],
-    "correct_answer": "Gastarbeiter / Gastarbeiterinnen."
+    "correct_answer": "Gastarbeiter / Gastarbeiterinnen"
   },
   {
     "id": 300,
@@ -3602,7 +3617,7 @@
       "Ministerpräsident / Ministerpräsidentin"
     ],
     "bundesland": "bayern",
-    "correct_answer": "Ministerpräsident/ Ministerpräsidentin"
+    "correct_answer": "Ministerpräsident / Ministerpräsidentin"
   },
   {
     "id": 320,
@@ -3614,7 +3629,7 @@
       "Innenminister / Innenministerin"
     ],
     "bundesland": "bayern",
-    "correct_answer": "Außenminister/ Außenministerin"
+    "correct_answer": "Außenminister / Außenministerin"
   },
   {
     "id": 321,

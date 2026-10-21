@@ -4,9 +4,9 @@ import { soundForKey, soundForOutcome, wordleRowAnimation } from './feedback'
 
 describe('Wordle feedback', () => {
   it('maps every game interaction to the shared app sound palette', () => {
-    expect(soundForKey('A')).toBe('tick')
-    expect(soundForKey('BACKSPACE')).toBe('tick')
-    expect(soundForKey('ENTER')).toBe('release')
+    expect(soundForKey('A')).toBe('type')
+    expect(soundForKey('BACKSPACE')).toBe('type')
+    expect(soundForKey('ENTER')).toBe('navigate')
     expect(soundForOutcome('invalid')).toBe('error')
     expect(soundForOutcome('won')).toBe('success')
     expect(soundForOutcome('lost')).toBe('error')

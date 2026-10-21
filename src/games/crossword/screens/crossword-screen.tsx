@@ -131,7 +131,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     setPuzzle(null)
     resetState()
     setSeed(crypto.getRandomValues(new Uint32Array(1))[0] ?? Date.now())
-    sound.play('release')
+    sound.play('navigate')
   }, [resetState, sound])
   const requestHint = useCallback(() => {
     if (!puzzle || durationMs !== null) return
@@ -297,7 +297,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
       setSelected(next.selected)
       setChecked(false)
       setNotice(null)
-      sound.play('tick')
+      sound.play('select')
     },
     [activeEntry, answers, durationMs, lockedCells, selected, sound],
   )
@@ -313,7 +313,7 @@ function CrosswordGame({ levelId, onBack }: { levelId: LevelId; onBack: () => vo
     setSelected(next.selected)
     setChecked(false)
     setNotice(null)
-    sound.play('tick')
+    sound.play('select')
   }, [activeEntry, answers, durationMs, lockedCells, selected, sound])
   const check = useCallback(() => {
     if (durationMs !== null) return
