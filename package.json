@@ -16,6 +16,7 @@
     "typecheck": "vp check --no-fmt"
   },
   "dependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.85",
     "@fontsource-variable/inter": "catalog:",
     "alchemy": "catalog:",
     "cuelume": "catalog:",
