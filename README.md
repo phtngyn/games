@@ -87,3 +87,10 @@ choices for 72–73 were checked against the official BAMF catalogue downloaded 
 <https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile&v=22>.
 Other Bundesländer's missing keys were not generated. This is not an independent audit of
 all answer keys.
+
+On 2026-11-04, all 300 general questions and 10 Bayern questions were compared with a fresh
+download of the BAMF PDF (catalogue dated 07.05.2025). Wording and image-answer labels in
+84 entries were updated to match it. Existing correct-answer positions, question IDs, and
+images were preserved. Image credits remain outside question text, and the correct spelling
+“Niedersachsen” is retained despite a typo in the PDF. This refresh does not independently
+validate answer keys or image contents; other Bundesländer remain unchanged.
