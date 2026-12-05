@@ -28,6 +28,21 @@ describe('round restoration', () => {
     expect(restoreProgress(questions, session)).toEqual(restoreProgress(questions, null, progress))
   })
 
+  it.each([
+    ['5 %', '5%'],
+    ['Bundestagswahl.', 'Bundestagswahl'],
+  ])('restores the saved label %s as %s after a catalogue refresh', (previous, current) => {
+    const updated = [
+      { id: 1, question: 'Question', answers: [current, 'B', 'C', 'D'], correct_answer: current },
+    ]
+    const stored = { ...progress, selected: previous }
+    expect(restoreProgress(updated, null, stored)).toEqual({
+      ...stored,
+      selected: current,
+      onlyWeak: false,
+    })
+  })
+
   it('rejects stale catalogue IDs, invalid positions and answers', () => {
     for (const invalid of [{ ids: [301] }, { index: 1 }, { selected: 'missing' }, { score: -1 }]) {
       expect(restoreProgress(questions, null, { ...progress, ...invalid })).toBeNull()

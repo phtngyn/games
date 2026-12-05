@@ -93,4 +93,10 @@ download of the BAMF PDF (catalogue dated 07.05.2025). Wording and image-answer 
 84 entries were updated to match it. Existing correct-answer positions, question IDs, and
 images were preserved. Image credits remain outside question text, and the correct spelling
 “Niedersachsen” is retained despite a typo in the PDF. This refresh does not independently
-validate answer keys or image contents; other Bundesländer remain unchanged.
+validate answer keys or image contents. Other Bundesländer were outside the scope of that refresh.
+
+On 2026-12-05, all 460 entries were compared with a fresh download of the
+[BAMF catalogue](https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile)
+(dated 07.05.2025). The refresh updated wording and answer labels in 89 entries,
+including 43 in the playable quiz. Question IDs, image assets and correct-answer
+positions were retained. All 43 playable updates were to general questions.

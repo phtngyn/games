@@ -10,6 +10,13 @@ export type Progress = {
   onlySaved: boolean
 }
 
+function comparableAnswer(answer: string) {
+  return answer
+    .toLowerCase()
+    .replace(/[\s"„“”]/g, '')
+    .replace(/\.$/, '')
+}
+
 export function restoreProgress(
   questions: Question[],
   saved?: Session | null,
@@ -52,11 +59,16 @@ export function restoreProgress(
       value.score < 0
     )
       return null
-    const selected =
-      'selected' in value && typeof value.selected === 'string' ? value.selected : null
+    let selected = 'selected' in value && typeof value.selected === 'string' ? value.selected : null
     const currentId = value.ids[value.index]
-    if (selected && !questions.find((q) => q.id === currentId)?.answers.includes(selected))
-      return null
+    const current = questions.find((q) => q.id === currentId)
+    if (selected && current && !current.answers.includes(selected)) {
+      // Older rounds store the answer text from the catalogue available at selection time.
+      const key = comparableAnswer(selected)
+      const matches = current.answers.filter((answer) => comparableAnswer(answer) === key)
+      if (matches.length !== 1) return null
+      selected = matches[0]
+    }
     return {
       ids: value.ids,
       index: value.index,

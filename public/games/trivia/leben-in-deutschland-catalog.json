@@ -103,11 +103,11 @@
   },
   {
     "id": 13,
-    "question": "Im Parlament steht der Begriff „Opposition“ für ...",
+    "question": "Im Parlament steht der Begriff \"Opposition\" für ...",
     "answers": [
       "die regierenden Parteien.",
       "die Fraktion mit den meisten Abgeordneten.",
-      "alle Parteien, die bei der letzten Wahl die 5 %-Hürde erreichen konnten.",
+      "alle Parteien, die bei der letzten Wahl die 5%-Hürde erreichen konnten.",
       "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören."
     ],
     "correct_answer": "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören."
@@ -116,12 +116,12 @@
     "id": 14,
     "question": "Meinungsfreiheit in Deutschland heißt, dass ich …",
     "answers": [
-      "Passanten auf der Straße beschimpfen darf",
-      "meine Meinung im Internet äußern kann",
-      "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf",
-      "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche"
+      "Passanten auf der Straße beschimpfen darf.",
+      "meine Meinung im Internet äußern kann.",
+      "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf.",
+      "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche."
     ],
-    "correct_answer": "meine Meinung im Internet äußern kann"
+    "correct_answer": "meine Meinung im Internet äußern kann."
   },
   {
     "id": 15,
@@ -164,7 +164,7 @@
   },
   {
     "id": 19,
-    "question": "Was versteht man unter dem Recht der „Freizügigkeit“ in Deutschland?",
+    "question": "Was versteht man unter dem Recht der \"Freizügigkeit\" in Deutschland?",
     "answers": [
       "Man darf sich seinen Wohnort selbst aussuchen.",
       "Man kann seinen Beruf wechseln.",
@@ -290,7 +290,7 @@
   },
   {
     "id": 34,
-    "question": "Was ist Deutschland nicht ?",
+    "question": "Was ist Deutschland nicht?",
     "answers": ["eine Demokratie", "ein Rechtsstaat", "eine Monarchie", "ein Sozialstaat"],
     "correct_answer": "eine Monarchie"
   },
@@ -457,7 +457,7 @@
   },
   {
     "id": 51,
-    "question": "Zu einem demokratischen Rechtsstaat gehört es nicht , dass …",
+    "question": "Zu einem demokratischen Rechtsstaat gehört es nicht, dass ...",
     "answers": [
       "Menschen sich kritisch über die Regierung äußern können.",
       "Bürger friedlich demonstrieren gehen dürfen.",
@@ -468,7 +468,7 @@
   },
   {
     "id": 52,
-    "question": "Was bedeutet „Volkssouveränität“? Alle Staatsgewalt geht vom …",
+    "question": "Was bedeutet \"Volkssouveränität\"? Alle Staatsgewalt geht vom ...",
     "answers": [
       "Volke aus.",
       "Bundestag aus.",
@@ -479,7 +479,7 @@
   },
   {
     "id": 53,
-    "question": "Was bedeutet „Rechtsstaat“ in Deutschland?",
+    "question": "Was bedeutet \"Rechtsstaat\" in Deutschland?",
     "answers": [
       "Der Staat hat Recht.",
       "Es gibt nur rechte Parteien.",
@@ -558,7 +558,7 @@
   },
   {
     "id": 61,
-    "question": "Was bedeutet „Volkssouveränität“?",
+    "question": "Was bedeutet \"Volkssouveränität\"?",
     "answers": [
       "Die Königin/der König herrscht über das Volk.",
       "Das Bundesverfassungsgericht steht über der Verfassung.",
@@ -570,8 +570,8 @@
   {
     "id": 62,
     "question": "Wenn das Parlament eines deutschen Bundeslandes gewählt wird, nennt man das …",
-    "answers": ["Kommunalwahl.", "Landtagswahl.", "Europawahl.", "Bundestagswahl."],
-    "correct_answer": "Landtagswahl."
+    "answers": ["Kommunalwahl", "Landtagswahl", "Europawahl", "Bundestagswahl"],
+    "correct_answer": "Landtagswahl"
   },
   {
     "id": 63,
@@ -866,7 +866,7 @@
   },
   {
     "id": 93,
-    "question": "Je mehr „Zweitstimmen“ eine Partei bei einer Bundestagswahl bekommt, desto …",
+    "question": "Je mehr \"Zweitstimmen\" eine Partei bei einer Bundestagswahl bekommt, desto ...",
     "answers": [
       "weniger Erststimmen kann sie haben.",
       "mehr Direktkandidaten der Partei ziehen ins Parlament ein.",
@@ -955,17 +955,17 @@
       "Bundesverdienstkreuz",
       "Bundesadler",
       "Vaterländischen Verdienstorden",
-      "Ehrentitel „Held der Deutschen Demokratischen Republik"
+      "Ehrentitel \"Held der Deutschen Demokratischen Republik\""
     ],
     "correct_answer": "Bundesverdienstkreuz"
   },
   {
     "id": 103,
-    "question": "Was wird in Deutschland als „Ampelkoalition“ bezeichnet? Die Zusammenarbeit ...",
+    "question": "Was wird in Deutschland als \"Ampelkoalition\" bezeichnet? Die Zusammenarbeit ...",
     "answers": [
       "der Bundestagsfraktionen von CDU und CSU",
       "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung",
-      "von CSU, Die Linke und Bündnis 90/Die Grünen in einer Regierung",
+      "von CSU, Die LINKE und Bündnis 90/Die Grünen in einer Regierung",
       "der Bundestagsfraktionen von CDU und SPD"
     ],
     "correct_answer": "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung"
@@ -1068,7 +1068,7 @@
   },
   {
     "id": 115,
-    "question": "Was bedeutet „aktives Wahlrecht“ in Deutschland?",
+    "question": "Was bedeutet \"aktives Wahlrecht\" in Deutschland?",
     "answers": [
       "Man kann gewählt werden.",
       "Man muss wählen gehen.",
@@ -1091,8 +1091,8 @@
   {
     "id": 117,
     "question": "Wie viel Prozent der Zweitstimmen müssen Parteien mindestens bekommen, um in den Deutschen Bundestag gewählt zu werden?",
-    "answers": ["3 %", "4 %", "5 %", "6 %"],
-    "correct_answer": "5 %"
+    "answers": ["3%", "4%", "5%", "6%"],
+    "correct_answer": "5%"
   },
   {
     "id": 118,
@@ -1125,8 +1125,8 @@
   {
     "id": 121,
     "question": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen haben. Das heißt …",
-    "answers": ["5 %-Hürde.", "Zulassungsgrenze.", "Basiswert.", "Richtlinie."],
-    "correct_answer": "5 %-Hürde."
+    "answers": ["5%-Hürde.", "Zulassungsgrenze.", "Basiswert.", "Richtlinie."],
+    "correct_answer": "5%-Hürde."
   },
   {
     "id": 122,
@@ -1141,7 +1141,7 @@
   },
   {
     "id": 123,
-    "question": "Was ist in Deutschland die „5 %-Hürde“?",
+    "question": "Was ist in Deutschland die \"5%-Hürde\"?",
     "answers": [
       "Abstimmungsregelung im Bundestag für kleine Parteien",
       "Anwesenheitskontrolle im Bundestag für Abstimmungen",
@@ -1185,7 +1185,7 @@
   },
   {
     "id": 127,
-    "question": "Warum gibt es die 5 %-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …",
+    "question": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil ...",
     "answers": [
       "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben.",
       "die Bürgerinnen und Bürger bei vielen kleinen Parteien die Orientierung verlieren können.",
@@ -1266,7 +1266,7 @@
     "question": "Man will die Buslinie abschaffen, mit der Sie immer zur Arbeit fahren. Was können Sie machen, um die Buslinie zu erhalten?",
     "answers": [
       "Ich beteilige mich an einer Bürgerinitiative für die Erhaltung der Buslinie oder gründe selber eine Initiative.",
-      "Ich werde Mitglied in einem Sportverein und trainiere Rad fahren.",
+      "Ich werde Mitglied in einem Sportverein und trainiere Radfahren.",
       "Ich wende mich an das Finanzamt, weil ich als Steuerzahlerin/Steuerzahler ein Recht auf die Buslinie habe.",
       "Ich schreibe einen Brief an das Forstamt der Gemeinde."
     ],
@@ -1408,7 +1408,7 @@
       "ein jüdisches Fest besuchen",
       "die israelische Regierung kritisieren",
       "den Holocaust leugnen",
-      "gegen Juden Fußball spielen"
+      "gegen Juden Fußball spielen."
     ],
     "correct_answer": "den Holocaust leugnen"
   },
@@ -1477,7 +1477,7 @@
   },
   {
     "id": 158,
-    "question": "Das „Dritte Reich“ war eine …",
+    "question": "Das \"Dritte Reich\" war eine ...",
     "answers": ["Diktatur.", "Demokratie.", "Monarchie.", "Räterepublik."],
     "correct_answer": "Diktatur."
   },
@@ -1545,7 +1545,7 @@
   },
   {
     "id": 166,
-    "question": "Bei welchen Demonstrationen in Deutschland riefen die Menschen „Wir sind das Volk“?",
+    "question": "Bei welchen Demonstrationen in Deutschland riefen die Menschen \"Wir sind das Volk\"?",
     "answers": [
       "beim Arbeiteraufstand 1953 in der DDR",
       "bei den Demonstrationen 1968 in der Bundesrepublik Deutschland",
@@ -1556,7 +1556,7 @@
   },
   {
     "id": 167,
-    "question": "Welche Länder wurden nach dem Zweiten Weltkrieg in Deutschland als „Alliierte Besatzungsmächte“ bezeichnet?",
+    "question": "Welche Länder wurden nach dem Zweiten Weltkrieg in Deutschland als \"Alliierte Besatzungsmächte\" bezeichnet?",
     "answers": [
       "Sowjetunion, Großbritannien, Polen, Schweden",
       "Frankreich, Sowjetunion, Italien, Japan",
@@ -1567,7 +1567,7 @@
   },
   {
     "id": 168,
-    "question": "Welches Land war keine „Alliierte Besatzungsmacht“ in Deutschland?",
+    "question": "Welches Land war keine \"Alliierte Besatzungsmacht\" in Deutschland?",
     "answers": ["USA", "Sowjetunion", "Frankreich", "Japan"],
     "correct_answer": "Japan"
   },
@@ -1709,7 +1709,7 @@
   },
   {
     "id": 183,
-    "question": "Wann war in der Bundesrepublik Deutschland das „Wirtschaftswunder“?",
+    "question": "Wann war in der Bundesrepublik Deutschland das \"Wirtschaftswunder\"?",
     "answers": ["40er Jahre", "50er Jahre", "70er Jahre", "80er Jahre"],
     "correct_answer": "50er Jahre"
   },
@@ -1726,7 +1726,7 @@
   },
   {
     "id": 185,
-    "question": "Wofür stand der Ausdruck „Eiserner Vorhang“? Für die Abschottung …",
+    "question": "Wofür stand der Ausdruck \"Eiserner Vorhang\"? Für die Abschottung ...",
     "answers": [
       "des Warschauer Pakts gegen den Westen",
       "Norddeutschlands gegen Süddeutschland",
@@ -1744,7 +1744,7 @@
   {
     "id": 187,
     "question": "Welcher deutsche Staat hatte eine schwarz-rot-goldene Flagge mit Hammer, Zirkel und Ährenkranz?",
-    "answers": ["Preußen", "Bundesrepublik Deutschland", "„Drittes Reich“", "DDR"],
+    "answers": ["Preußen", "Bundesrepublik Deutschland", "\"Drittes Reich\"", "DDR"],
     "images": [
       {
         "url": "https://www.gesetze-im-internet.de/normengrafiken/bgbl1_2013/j0585-1_0010.jpg",
@@ -1813,7 +1813,7 @@
   },
   {
     "id": 196,
-    "question": "Warum nennt man die Zeit im Herbst 1989 in der DDR „Die Wende“? In dieser Zeit veränderte sich die DDR politisch …",
+    "question": "Warum nennt man die Zeit im Herbst 1989 in der DDR \"Die Wende\"? In dieser Zeit veränderte sich die DDR politisch ...",
     "answers": [
       "von einer Diktatur zur Demokratie.",
       "von einer liberalen Marktwirtschaft zum Sozialismus.",
@@ -1836,7 +1836,7 @@
   },
   {
     "id": 199,
-    "question": "Mit der Abkürzung „Stasi“ meinte man in der DDR …",
+    "question": "Mit der Abkürzung \"Stasi\" meinte man in der DDR ...",
     "answers": [
       "das Parlament.",
       "das Ministerium für Staatssicherheit.",
@@ -1864,7 +1864,7 @@
   },
   {
     "id": 202,
-    "question": "Zu wem gehörte die DDR im „Kalten Krieg“?",
+    "question": "Zu wem gehörte die DDR im \"Kalten Krieg\"?",
     "answers": [
       "zu den Westmächten",
       "zum Warschauer Pakt",
@@ -1920,9 +1920,9 @@
   },
   {
     "id": 208,
-    "question": "Was war die „Stasi“?",
+    "question": "Was war die \"Stasi\"?",
     "answers": [
-      "der Geheimdienst im „Dritten Reich“",
+      "der Geheimdienst im \"Dritten Reich\"",
       "eine berühmte deutsche Gedenkstätte",
       "der Geheimdienst der DDR",
       "ein deutscher Sportverein während des Zweiten Weltkrieges"
@@ -1954,7 +1954,7 @@
   },
   {
     "id": 211,
-    "question": "Welcher Politiker steht für die „Ostverträge“?",
+    "question": "Welcher Politiker steht für die \"Ostverträge\"?",
     "answers": ["Helmut Kohl", "Willy Brandt", "Michail Gorbatschow", "Ludwig Erhard"],
     "correct_answer": "Willy Brandt"
   },
@@ -1983,7 +1983,7 @@
   },
   {
     "id": 215,
-    "question": "Wer wird als „Kanzler der Deutschen Einheit“ bezeichnet?",
+    "question": "Wer wird als \"Kanzler der Deutschen Einheit\" bezeichnet?",
     "answers": ["Gerhard Schröder", "Helmut Kohl", "Konrad Adenauer", "Helmut Schmidt"],
     "correct_answer": "Helmut Kohl"
   },
@@ -2019,8 +2019,8 @@
   {
     "id": 219,
     "question": "Die Bundesrepublik Deutschland hat die Grenzen von heute seit …",
-    "answers": ["1933.", "1949.", "1971.", "1990."],
-    "correct_answer": "1990."
+    "answers": ["1933", "1949", "1971", "1990"],
+    "correct_answer": "1990"
   },
   {
     "id": 220,
@@ -2123,7 +2123,7 @@
   },
   {
     "id": 231,
-    "question": "Was bedeutet der Begriff „europäische Integration“?",
+    "question": "Was bedeutet der Begriff \"europäische Integration\"?",
     "answers": [
       "Damit sind amerikanische Einwanderinnen und Einwanderer in Europa gemeint.",
       "Der Begriff meint den Einwanderungsstopp nach Europa.",
@@ -2180,7 +2180,7 @@
   },
   {
     "id": 237,
-    "question": "2007 wurde das 50-jährige Jubiläum der „Römischen Verträge“ gefeiert. Was war der Inhalt der Verträge?",
+    "question": "2007 wurde das 50-jährige Jubiläum der \"Römischen Verträge\" gefeiert. Was war der Inhalt der Verträge?",
     "answers": [
       "Beitritt Deutschlands zur NATO",
       "Gründung der Europäischen Wirtschaftsgemeinschaft (EWG)",
@@ -2204,12 +2204,12 @@
     "id": 239,
     "question": "Durch welche Verträge schloss sich die Bundesrepublik Deutschland mit anderen Staaten zur Europäischen Wirtschaftsgemeinschaft zusammen?",
     "answers": [
-      "durch die „Hamburger Verträge“",
-      "durch die „Römischen Verträge“",
-      "durch die „Pariser Verträge“",
-      "durch die „Londoner Verträge“"
+      "durch die \"Hamburger Verträge\"",
+      "durch die \"Römischen Verträge\"",
+      "durch die \"Pariser Verträge\"",
+      "durch die \"Londoner Verträge\""
     ],
-    "correct_answer": "durch die „Römischen Verträge“"
+    "correct_answer": "durch die \"Römischen Verträge\""
   },
   {
     "id": 240,
@@ -2332,14 +2332,14 @@
   },
   {
     "id": 254,
-    "question": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das „Trennungsjahr“ einhalten. Was bedeutet das?",
+    "question": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das \"Trennungsjahr\" einhalten. Was bedeutet das?",
     "answers": [
-      "Der Scheidungsprozess dauert ein Jahr",
-      "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich",
-      "Das Besuchsrecht für die Kinder gilt ein Jahr",
-      "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich"
+      "Der Scheidungsprozess dauert ein Jahr.",
+      "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich.",
+      "Das Besuchsrecht für die Kinder gilt ein Jahr.",
+      "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich."
     ],
-    "correct_answer": "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich"
+    "correct_answer": "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich."
   },
   {
     "id": 255,
@@ -2393,7 +2393,7 @@
   },
   {
     "id": 260,
-    "question": "In Deutschland hat ein Kind in der Schule…",
+    "question": "In Deutschland hat ein Kind in der Schule ...",
     "answers": [
       "Recht auf unbegrenzte Freizeit.",
       "Wahlfreiheit für alle Fächer.",
@@ -2406,23 +2406,23 @@
     "id": 261,
     "question": "Ein Mann möchte mit 30 Jahren in Deutschland sein Abitur nachholen. Wo kann er das tun? An …",
     "answers": [
-      "einer Hochschule",
-      "einem Abendgymnasium",
-      "einer Hauptschule",
-      "einer Privatuniversität"
+      "einer Hochschule.",
+      "einem Abendgymnasium.",
+      "einer Hauptschule.",
+      "einer Privatuniversität."
     ],
-    "correct_answer": "einem Abendgymnasium"
+    "correct_answer": "einem Abendgymnasium."
   },
   {
     "id": 262,
     "question": "Was bedeutet in Deutschland der Grundsatz der Gleichbehandlung?",
     "answers": [
-      "Niemand darf z. B. wegen einer Behinderung benachteiligt werden.",
+      "Niemand darf z.B. wegen einer Behinderung benachteiligt werden.",
       "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen.",
       "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden.",
       "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
     ],
-    "correct_answer": "Niemand darf z. B. wegen einer Behinderung benachteiligt werden."
+    "correct_answer": "Niemand darf z.B. wegen einer Behinderung benachteiligt werden."
   },
   {
     "id": 263,
@@ -2524,7 +2524,7 @@
     "answers": [
       "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen.",
       "Zwei Frauen leben zusammen.",
-      "Ein allein erziehender Vater lebt mit seinen zwei Kindern zusammen.",
+      "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen.",
       "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
     ],
     "correct_answer": "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
@@ -2597,7 +2597,7 @@
   },
   {
     "id": 279,
-    "question": "In den meisten Mietshäusern in Deutschland gibt es eine „Hausordnung“. Was steht in einer solchen „Hausordnung“? Sie nennt …",
+    "question": "In den meisten Mietshäusern in Deutschland gibt es eine \"Hausordnung\". Was steht in einer solchen \"Hausordnung\"? Sie nennt ...",
     "answers": [
       "Regeln für die Benutzung öffentlicher Verkehrsmittel.",
       "alle Mieterinnen und Mieter im Haus.",
@@ -2680,7 +2680,7 @@
   },
   {
     "id": 287,
-    "question": "Sie möchten bei einer Firma in Deutschland Ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?",
+    "question": "Sie möchten bei einer Firma in Deutschland ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?",
     "answers": [
       "die Gehaltszahlungen",
       "die Arbeitszeit",
@@ -2815,7 +2815,7 @@
   {
     "id": 301,
     "question": "Welches Wappen gehört zum Bundesland Baden-Württemberg?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "baden-wuerttemberg",
     "images": [
       {
@@ -2884,23 +2884,23 @@
   },
   {
     "id": 309,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Baden-Württemberg?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Baden-Württemberg?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "baden-wuerttemberg"
   },
   {
     "id": 310,
-    "question": "Welchen Minister / welche Ministerin hat Baden-Württemberg nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Baden-Württemberg nicht?",
     "answers": [
-      "Finanzminister / Finanzministerin",
-      "Justizminister / Justizministerin",
-      "Innenminister / Innenministerin",
-      "Außenminister / Außenministerin"
+      "Finanzministerin/Finanzminister",
+      "Justizministerin/Justizminister",
+      "Innenministerin/Innenminister",
+      "Außenministerin/Außenminister"
     ],
     "bundesland": "baden-wuerttemberg"
   },
@@ -3004,7 +3004,7 @@
   {
     "id": 321,
     "question": "Welches Wappen gehört zum Bundesland Berlin?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "berlin",
     "images": [
       {
@@ -3068,30 +3068,30 @@
   },
   {
     "id": 329,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin des Stadtstaates Berlin?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?",
     "answers": [
-      "Ministerpräsident / Ministerpräsidentin",
-      "Oberbürgermeister / Oberbürgermeisterin",
-      "Präsident / Präsidentin des Senats",
-      "Regierender Bürgermeister / Regierende Bürgermeisterin"
+      "Ministerpräsidentin/Ministerpräsident",
+      "Oberbürgermeisterin/Oberbürgermeister",
+      "Präsidentin/Präsident des Senates",
+      "Regierende Bürgermeisterin/Regierender Bürgermeister"
     ],
     "bundesland": "berlin"
   },
   {
     "id": 330,
-    "question": "Welchen Senator / welche Senatorin hat Berlin nicht ?",
+    "question": "Welche Senatorin/welchen Senator hat Berlin nicht?",
     "answers": [
-      "Finanzsenator / Finanzsenatorin",
-      "Innensenator / Innensenatorin",
-      "Senator / Senatorin für Außenbeziehungen",
-      "Justizsenator / Justizsenatorin"
+      "Finanzsenatorin/Finanzsenator",
+      "Innensenatorin/Innensenator",
+      "Senatorin/Senator für Außenbeziehungen",
+      "Justizsenatorin/Justizsenator"
     ],
     "bundesland": "berlin"
   },
   {
     "id": 331,
     "question": "Welches Wappen gehört zum Bundesland Brandenburg?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "brandenburg",
     "images": [
       {
@@ -3155,30 +3155,30 @@
   },
   {
     "id": 339,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Brandenburg?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Brandenburg?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "brandenburg"
   },
   {
     "id": 340,
-    "question": "Welchen Minister / welche Ministerin hat Brandenburg nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Brandenburg nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "brandenburg"
   },
   {
     "id": 341,
     "question": "Welches Wappen gehört zur Freien Hansestadt Bremen?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "bremen",
     "images": [
       {
@@ -3242,30 +3242,30 @@
   },
   {
     "id": 349,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin des Stadtstaates Bremen?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Bremen?",
     "answers": [
-      "Ministerpräsident / Ministerpräsidentin",
-      "Erster Bürgermeister / Erste Bürgermeisterin",
-      "Präsident / Präsidentin des Senats",
-      "Regierender Bürgermeister / Regierende Bürgermeisterin"
+      "Ministerpräsidentin/Ministerpräsident",
+      "Erste Bürgermeisterin/Erster Bürgermeister",
+      "Präsidentin/Präsident des Senates",
+      "Regierende Bürgermeisterin/Regierender Bürgermeister"
     ],
     "bundesland": "bremen"
   },
   {
     "id": 350,
-    "question": "Welchen Senator / welche Senatorin hat Bremen nicht ?",
+    "question": "Welche Senatorin/welchen Senator hat Bremen nicht?",
     "answers": [
-      "Senator / Senatorin für Außenbeziehungen",
-      "Finanzsenator / Finanzsenatorin",
-      "Justizsenator / Justizsenatorin",
-      "Innensenator / Innensenatorin"
+      "Senatorin/Senator für Außenbeziehungen",
+      "Finanzsenatorin/Finanzsenator",
+      "Justizsenatorin/Justizsenator",
+      "Innensenatorin/Innensenator"
     ],
     "bundesland": "bremen"
   },
   {
     "id": 351,
     "question": "Welches Wappen gehört zur Freien und Hansestadt Hamburg?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "hamburg",
     "images": [
       {
@@ -3329,30 +3329,30 @@
   },
   {
     "id": 359,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin des Stadtstaates Hamburg?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Hamburg?",
     "answers": [
-      "Ministerpräsident / Ministerpräsidentin",
-      "Erster Bürgermeister / Erste Bürgermeisterin",
-      "Regierender Senator / Regierende Senatorin",
-      "Oberbürgermeister / Oberbürgermeisterin"
+      "Ministerpräsidentin/Ministerpräsident",
+      "Erste Bürgermeisterin/Erster Bürgermeister",
+      "Regierende Senatorin/Regierender Senator",
+      "Oberbürgermeisterin/Oberbürgermeister"
     ],
     "bundesland": "hamburg"
   },
   {
     "id": 360,
-    "question": "Welchen Senator / welche Senatorin hat Hamburg nicht ?",
+    "question": "Welche Senatorin/welchen Senator hat Hamburg nicht?",
     "answers": [
-      "Justizsenator / Justizsenatorin",
-      "Senator / Senatorin für Außenbeziehungen",
-      "Finanzsenator / Finanzsenatorin",
-      "Innensenator / Innensenatorin"
+      "Justizsenatorin/Justizsenator",
+      "Senatorin/Senator für Außenbeziehungen",
+      "Finanzsenatorin/Finanzsenator",
+      "Innensenatorin/Innensenator"
     ],
     "bundesland": "hamburg"
   },
   {
     "id": 361,
     "question": "Welches Wappen gehört zum Bundesland Hessen?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "hessen",
     "images": [
       {
@@ -3416,30 +3416,30 @@
   },
   {
     "id": 369,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Hessen?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Hessen?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "hessen"
   },
   {
     "id": 370,
-    "question": "Welchen Minister / welche Ministerin hat Hessen nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Hessen nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "hessen"
   },
   {
     "id": 371,
-    "question": "Welches Wappen gehört zum Bundesland Mecklenburg-Vorpommern? 1 2 3 4",
-    "answers": ["1", "2", "3", "4"],
+    "question": "Welches Wappen gehört zum Bundesland Mecklenburg-Vorpommern?",
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "mecklenburg-vorpommern",
     "images": [
       {
@@ -3515,30 +3515,30 @@
   },
   {
     "id": 379,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Mecklenburg-Vorpommern?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Mecklenburg-Vorpommern?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "mecklenburg-vorpommern"
   },
   {
     "id": 380,
-    "question": "Welchen Minister / welche Ministerin hat Mecklenburg-Vorpommern nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Mecklenburg-Vorpommern nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "mecklenburg-vorpommern"
   },
   {
     "id": 381,
     "question": "Welches Wappen gehört zum Bundesland Niedersachsen?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "niedersachsen",
     "images": [
       {
@@ -3602,30 +3602,30 @@
   },
   {
     "id": 389,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Niedersachsen?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Niedersachsen?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "niedersachsen"
   },
   {
     "id": 390,
-    "question": "Welchen Minister / welche Ministerin hat Niedersachsen nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Niedersachsen nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "niedersachsen"
   },
   {
     "id": 391,
     "question": "Welches Wappen gehört zum Bundesland Nordrhein-Westfalen?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "nordrhein-westfalen",
     "images": [
       {
@@ -3689,30 +3689,30 @@
   },
   {
     "id": 399,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Nordrhein-Westfalen?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Nordrhein-Westfalen?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "nordrhein-westfalen"
   },
   {
     "id": 400,
-    "question": "Welchen Minister / welche Ministerin hat Nordrhein-Westfalen nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Nordrhein-Westfalen nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "nordrhein-westfalen"
   },
   {
     "id": 401,
     "question": "Welches Wappen gehört zum Bundesland Rheinland-Pfalz?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "rheinland-pfalz",
     "images": [
       {
@@ -3776,30 +3776,30 @@
   },
   {
     "id": 409,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Rheinland-Pfalz?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Rheinland-Pfalz?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "rheinland-pfalz"
   },
   {
     "id": 410,
-    "question": "Welchen Minister / welche Ministerin hat Rheinland-Pfalz nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Rheinland-Pfalz nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "rheinland-pfalz"
   },
   {
     "id": 411,
     "question": "Welches Wappen gehört zum Bundesland Saarland?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "saarland",
     "images": [
       {
@@ -3863,30 +3863,30 @@
   },
   {
     "id": 419,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin des Saarlandes?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Saarlandes?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "saarland"
   },
   {
     "id": 420,
-    "question": "Welchen Minister / welche Ministerin hat das Saarland nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat das Saarland nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "saarland"
   },
   {
     "id": 421,
     "question": "Welches Wappen gehört zum Freistaat Sachsen?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "sachsen",
     "images": [
       {
@@ -3950,30 +3950,30 @@
   },
   {
     "id": 429,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Sachsen?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "sachsen"
   },
   {
     "id": 430,
-    "question": "Welchen Minister / welche Ministerin hat Sachsen nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Sachsen nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "sachsen"
   },
   {
     "id": 431,
     "question": "Welches Wappen gehört zum Bundesland Sachsen-Anhalt?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "sachsen-anhalt",
     "images": [
       {
@@ -4037,30 +4037,30 @@
   },
   {
     "id": 439,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Sachsen-Anhalt?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen-Anhalt?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "sachsen-anhalt"
   },
   {
     "id": 440,
-    "question": "Welchen Minister / welche Ministerin hat Sachsen-Anhalt nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Sachsen-Anhalt nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "sachsen-anhalt"
   },
   {
     "id": 441,
     "question": "Welches Wappen gehört zum Bundesland Schleswig-Holstein?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "schleswig-holstein",
     "images": [
       {
@@ -4099,7 +4099,7 @@
     "answers": [
       "bei der Verbraucherzentrale",
       "beim Ordnungsamt der Gemeinde",
-      "beim Landesbeauftragten für politische Bildung",
+      "beim / bei der Landesbeauftragten für politische Bildung",
       "bei den Kirchen"
     ],
     "bundesland": "schleswig-holstein"
@@ -4124,30 +4124,30 @@
   },
   {
     "id": 449,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Schleswig-Holstein?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Schleswig-Holstein?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "schleswig-holstein"
   },
   {
     "id": 450,
-    "question": "Welchen Minister / welche Ministerin hat Schleswig-Holstein nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Schleswig-Holstein nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "schleswig-holstein"
   },
   {
     "id": 451,
     "question": "Welches Wappen gehört zum Freistaat Thüringen?",
-    "answers": ["1", "2", "3", "4"],
+    "answers": ["Bild 1", "Bild 2", "Bild 3", "Bild 4"],
     "bundesland": "thueringen",
     "images": [
       {
@@ -4211,23 +4211,23 @@
   },
   {
     "id": 459,
-    "question": "Wie nennt man den Regierungschef / die Regierungschefin in Thüringen?",
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Thüringen?",
     "answers": [
-      "Erster Minister / Erste Ministerin",
-      "Premierminister / Premierministerin",
-      "Bürgermeister / Bürgermeisterin",
-      "Ministerpräsident / Ministerpräsidentin"
+      "Erste Ministerin/Erster Minister",
+      "Premierministerin/Premierminister",
+      "Bürgermeisterin/Bürgermeister",
+      "Ministerpräsidentin/Ministerpräsident"
     ],
     "bundesland": "thueringen"
   },
   {
     "id": 460,
-    "question": "Welchen Minister / welche Ministerin hat Thüringen nicht ?",
+    "question": "Welche Ministerin/welchen Minister hat Thüringen nicht?",
     "answers": [
-      "Justizminister / Justizministerin",
-      "Außenminister / Außenministerin",
-      "Finanzminister / Finanzministerin",
-      "Innenminister / Innenministerin"
+      "Justizministerin/Justizminister",
+      "Außenministerin/Außenminister",
+      "Finanzministerin/Finanzminister",
+      "Innenministerin/Innenminister"
     ],
     "bundesland": "thueringen"
   }

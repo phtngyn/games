@@ -104,6 +104,8 @@ function Game({ questions }: { questions: Question[] }) {
     [questions, state.bookmarks],
   )
   const round = questions.find((q) => q.id === progress.ids[progress.index])
+  const answered = progress.selected !== null
+  const answeredCorrectly = answered && progress.selected === round?.correct_answer
   const answers = useMemo(() => {
     const currentId = progress.ids[progress.index]
     const question = questions.find((q) => q.id === currentId)
@@ -365,32 +367,28 @@ function Game({ questions }: { questions: Question[] }) {
                 />
               ))}
             </div>
-            <div className="mt-6 min-h-12">
-              {progress.selected !== null && (
-                <>
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="text-sm font-semibold" aria-live="polite">
-                      {progress.selected === round.correct_answer ? 'Richtig.' : 'Nicht ganz.'}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={next}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
-                    >
-                      Next <ArrowRight className="size-4" />
-                    </button>
-                  </div>
-                  {progress.selected === round.correct_answer && (
-                    <button
-                      type="button"
-                      onClick={guessed}
-                      className="mt-1 min-h-11 text-xs text-muted-foreground"
-                    >
-                      Geraten? Morgen wiederholen →
-                    </button>
-                  )}
-                </>
-              )}
+            <div className="mt-6">
+              <div className="flex items-center justify-between gap-4">
+                <output className="text-sm font-semibold">
+                  {answered ? (answeredCorrectly ? 'Richtig.' : 'Nicht ganz.') : ''}
+                </output>
+                <button
+                  type="button"
+                  onClick={next}
+                  disabled={!answered}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${answered ? '' : 'invisible'}`}
+                >
+                  Next <ArrowRight className="size-4" />
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={guessed}
+                disabled={!answeredCorrectly}
+                className={`mt-1 min-h-11 text-xs text-muted-foreground ${answeredCorrectly ? '' : 'invisible'}`}
+              >
+                Geraten? Morgen wiederholen →
+              </button>
             </div>
           </>
         ) : (
