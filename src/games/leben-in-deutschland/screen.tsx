@@ -97,6 +97,7 @@ function Game({ questions }: { questions: Question[] }) {
   )
   const [settings, setSettings] = useState(false)
   const [copyStatus, setCopyStatus] = useState('')
+  const answerList = useRef<HTMLDivElement>(null)
   const hadSavedProgress = useRef(readProgress(questions) !== null)
   const interacted = useRef(false)
   const hydrated = useRef(false)
@@ -214,7 +215,6 @@ function Game({ questions }: { questions: Question[] }) {
         settings ||
         answers.length === 0 ||
         event.defaultPrevented ||
-        event.repeat ||
         event.isComposing ||
         event.altKey ||
         event.ctrlKey ||
@@ -229,8 +229,23 @@ function Game({ questions }: { questions: Question[] }) {
       )
         return
 
+      if (!answered && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+        const buttons = answerList.current?.querySelectorAll('button')
+        if (!buttons?.length) return
+
+        const current = [...buttons].findIndex((button) => button === document.activeElement)
+        const direction = event.key === 'ArrowDown' ? 1 : -1
+        const start = current === -1 && direction === -1 ? 0 : current
+        const position = (start + direction + buttons.length) % buttons.length
+        event.preventDefault()
+        buttons[position].focus()
+        return
+      }
+
+      if (event.repeat) return
+
       if (event.key === 'Enter') {
-        // Keep Enter available to activate whichever control the user focused with Tab.
+        // A focused answer or other button handles Enter natively.
         if (
           !answered ||
           (target instanceof Element &&
@@ -245,15 +260,16 @@ function Game({ questions }: { questions: Question[] }) {
       }
 
       if (answered || !/^[1-4]$/.test(event.key)) return
-      const answer = answers[Number(event.key) - 1]
-      if (answer === undefined) return
+      const button = answerList.current?.querySelectorAll('button')[Number(event.key) - 1]
+      if (!button) return
       event.preventDefault()
-      choose(answer)
+      if (button === document.activeElement) button.click()
+      else button.focus()
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [answered, answers, choose, next, settings])
+  }, [answered, answers.length, next, settings])
   const start = useCallback(
     (mode: 'all' | 'weak' | 'saved') => {
       const onlyWeak = mode === 'weak'
@@ -408,7 +424,7 @@ function Game({ questions }: { questions: Question[] }) {
             <h1 className="mt-3 text-2xl leading-tight font-bold tracking-tight">
               {round.question}
             </h1>
-            <div className="mt-8 grid gap-2.5">
+            <div ref={answerList} className="mt-8 grid gap-2.5">
               {answers.map((answer, index) => (
                 <AnswerButton
                   key={answer}
