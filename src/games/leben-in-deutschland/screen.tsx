@@ -24,11 +24,13 @@ type State =
 
 function AnswerButton({
   answer,
+  position,
   correct,
   selected,
   onSelect,
 }: {
   answer: string
+  position: number
   correct: string
   selected: string | null
   onSelect: (answer: string) => void
@@ -53,9 +55,13 @@ function AnswerButton({
       value={answer}
       onClick={select}
       disabled={revealed}
-      className={`min-h-14 rounded-xl border bg-card px-4 py-3 text-left text-sm font-semibold transition focus-visible:ring-2 focus-visible:outline-none disabled:cursor-default ${tone}`}
+      aria-keyshortcuts={String(position)}
+      className={`flex min-h-14 items-center gap-2 rounded-xl border bg-card px-4 py-3 text-left text-sm font-semibold transition focus-visible:ring-2 focus-visible:outline-none disabled:cursor-default ${tone}`}
     >
-      {answer}
+      <kbd aria-hidden="true" className="w-4 shrink-0 text-xs opacity-70">
+        {position}
+      </kbd>
+      <span>{answer}</span>
     </button>
   )
 }
@@ -202,6 +208,52 @@ function Game({ questions }: { questions: Question[] }) {
   )
   const next = useCallback(() => advance(false), [advance])
   const guessed = useCallback(() => advance(true), [advance])
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        settings ||
+        answers.length === 0 ||
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return
+
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || target.matches('input, textarea, select'))
+      )
+        return
+
+      if (event.key === 'Enter') {
+        // Keep Enter available to activate whichever control the user focused with Tab.
+        if (
+          !answered ||
+          (target instanceof Element &&
+            target.closest(
+              'a[href], button:not(:disabled), summary, [role="button"], [role="link"]',
+            ))
+        )
+          return
+        event.preventDefault()
+        next()
+        return
+      }
+
+      if (answered || !/^[1-4]$/.test(event.key)) return
+      const answer = answers[Number(event.key) - 1]
+      if (answer === undefined) return
+      event.preventDefault()
+      choose(answer)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [answered, answers, choose, next, settings])
   const start = useCallback(
     (mode: 'all' | 'weak' | 'saved') => {
       const onlyWeak = mode === 'weak'
@@ -357,10 +409,11 @@ function Game({ questions }: { questions: Question[] }) {
               {round.question}
             </h1>
             <div className="mt-8 grid gap-2.5">
-              {answers.map((answer) => (
+              {answers.map((answer, index) => (
                 <AnswerButton
                   key={answer}
                   answer={answer}
+                  position={index + 1}
                   correct={round.correct_answer}
                   selected={progress.selected}
                   onSelect={choose}
@@ -376,9 +429,14 @@ function Game({ questions }: { questions: Question[] }) {
                   type="button"
                   onClick={next}
                   disabled={!answered}
+                  aria-keyshortcuts="Enter"
                   className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${answered ? '' : 'invisible'}`}
                 >
-                  Next <ArrowRight className="size-4" />
+                  Next
+                  <kbd aria-hidden="true" className="hidden text-xs opacity-70 sm:inline">
+                    Enter
+                  </kbd>
+                  <ArrowRight className="size-4" />
                 </button>
               </div>
               <button
